@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOVA Programmatic Intelligence Dashboard | Mithilesh Kumar Mahato</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--bg:#080D18;--p:#0e1627;--p2:#141f37;--ln:rgba(255,255,255,.08);--tx:#e8edf7;--mu:#8b9ab5;--cy:#22d3ee;--vi:#8b5cf6;--gr:#22c55e;--am:#f59e0b;--rd:#ef4444;--sl:#64748b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.app{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:100vh}
+aside{background:var(--p);border-right:1px solid var(--ln);padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+.lg{font-weight:800;font-size:17px;letter-spacing:.04em;padding:0 8px 4px;background:linear-gradient(90deg,var(--cy),var(--vi));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lgs{font-size:11px;color:var(--mu);padding:0 8px 16px}
+aside button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--mu);padding:9px 10px;border-radius:8px;font:inherit;cursor:pointer;transition:.2s}
+aside button:hover{background:var(--p2);color:var(--tx)}
+aside button.on{background:linear-gradient(90deg,rgba(34,211,238,.16),rgba(139,92,246,.12));color:var(--tx);box-shadow:inset 2px 0 var(--cy)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+main{padding:0 18px 24px;min-width:0}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(8,13,24,.92);backdrop-filter:blur(10px);padding:12px 0;border-bottom:1px solid var(--ln);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar label{font-size:11px;color:var(--mu);display:flex;flex-direction:column;gap:2px}
+.bar select,.bar input,.btn{background:var(--p2);border:1px solid var(--ln);color:var(--tx);border-radius:7px;padding:6px 8px;font:inherit;min-width:0}
+.btn{cursor:pointer;transition:.2s}.btn:hover{border-color:var(--cy)}.btn.pri{background:linear-gradient(90deg,#0891b2,#7c3aed);border:0}
+h1{font-size:20px;margin:16px 0 2px}.sub{color:var(--mu);margin-bottom:12px;font-size:13px}
+.kp{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:12px}
+.k{background:linear-gradient(160deg,var(--p2),var(--p));border:1px solid var(--ln);border-radius:12px;padding:12px 14px;transition:.2s}
+.k:hover{border-color:rgba(34,211,238,.4);transform:translateY(-2px)}
+.k span{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px dotted var(--mu);cursor:help}
+.k b{display:block;font-size:22px;margin-top:3px;font-variant-numeric:tabular-nums}
+.k i{font-style:normal;font-size:11px}.up{color:var(--gr)}.dn{color:var(--rd)}
+.k.cl{cursor:pointer}.k.sel{outline:2px solid var(--cy)}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.c{background:linear-gradient(160deg,var(--p2),var(--p));border:1px solid var(--ln);border-radius:12px;padding:14px;min-width:0}
+.c.w{grid-column:1/-1}
+.c h3{font-size:13px;margin-bottom:8px;color:var(--tx)}
+.cw{position:relative;height:250px}
+.tw{overflow:auto;max-height:420px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th{position:sticky;top:0;background:var(--p2);text-align:left;color:var(--mu);font-weight:600;padding:8px;cursor:pointer;white-space:nowrap;user-select:none}
+th:hover{color:var(--cy)}
+td{padding:7px 8px;border-top:1px solid var(--ln);white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer;transition:.15s}tbody tr:hover{background:rgba(34,211,238,.07)}
+.ch{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:600;color:#06101f}
+.hm td{padding:0;border:2px solid var(--p);text-align:center;font-size:10px;height:22px;min-width:26px;color:#06101f}
+.hm td:first-child{padding:0 8px;text-align:left;color:var(--tx);white-space:nowrap;background:none;border:0}
+.pb{height:8px;background:rgba(255,255,255,.08);border-radius:9px;overflow:hidden;min-width:80px}.pb i{display:block;height:100%;border-radius:9px}
+.row{display:grid;grid-template-columns:200px 1fr 60px;gap:8px;align-items:center;margin:6px 0;font-size:12px}
+pre{background:#050a14;border:1px solid var(--ln);border-radius:8px;padding:10px;overflow:auto;font-size:12px;color:#9fe3f2}
+.note{background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.35);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:12.5px}
+.ft{margin-top:14px;text-align:center;color:var(--mu);font-size:12px;border-top:1px solid var(--ln);padding-top:12px}
+.ft b{color:var(--cy)}
+#md{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto;z-index:20}
+#md.on{display:flex}#mb{background:var(--p);border:1px solid var(--ln);border-radius:14px;max-width:900px;width:100%;padding:16px}
+.x{float:right}
+#ts{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--p2);border:1px solid var(--cy);padding:8px 14px;border-radius:8px;display:none;z-index:30}
+ul.ab{padding-left:18px;color:var(--mu)}ul.ab li{margin:3px 0}ul.ab b{color:var(--tx)}
+@media (max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto;display:flex;overflow-x:auto;gap:4px;padding:8px}aside .lg,aside .lgs{display:none}aside button{white-space:nowrap;width:auto}.g{grid-template-columns:1fr}.row{grid-template-columns:110px 1fr 50px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.sitebar{display:flex;gap:18px;flex-wrap:wrap;padding:8px 18px;background:#050a14;border-bottom:1px solid var(--ln);font-size:12px}.sitebar a{color:var(--mu);text-decoration:none}.sitebar a:hover{color:var(--cy)}
+</style>
+</head>
+<body>
+<div class="sitebar"><a href="index.html">← Portfolio home</a><a href="projects.html">Projects</a><a href="kpi-lab.html">KPI Lab</a><a href="contact.html">Contact</a></div>
+<div class="app">
+<aside id="nav"><div class="lg">NOVA · TRADING DESK</div><div class="lgs">Programmatic Intelligence</div></aside>
+<main>
+<div class="bar">
+<label>From<input type="date" id="f1"></label><label>To<input type="date" id="f2"></label>
+<label>Range<select id="fr"><option value="30">Last 30 days</option><option value="60">Last 60 days</option><option value="90">Last 90 days</option></select></label>
+<label>Platform<select id="fp"></select></label><label>Advertiser<select id="fa"></select></label><label>Campaign<select id="fc"></select></label>
+<label>Search<input id="fq" placeholder="Campaign name or ID" size="16"></label>
+<button class="btn" id="rs">Reset</button><button class="btn pri" id="ex">Export table CSV</button><button class="btn" id="exd">Data model CSV</button>
+</div>
+<div id="v"></div>
+<div class="ft"><b>Independent Portfolio Project | Synthetic Data | No Confidential Client Information</b><br>All brands, campaigns and figures are fictional and generated in the browser.</div>
+</main></div>
+<div id="md"><div id="mb"></div></div><div id="ts"></div>
+
+<script>
+/* ===== DATA MODEL (synthetic, seeded; separate from the UI below) ===== */
+const DM=(()=>{
+let s=2026;const R=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},U=(a,b)=>a+(b-a)*R();
+const P=['DV360','The Trade Desk','YouTube','OTT / CTV','Spotify'],A=['NOVA Beauty','NOVA Home Care','NOVA Foods','NOVA Wellness','NOVA Personal Care','NOVA Fabric Care'],OBJ=['Awareness','Reach','Consideration','Conversion'],DEV=['Connected TV','Mobile','Desktop','Tablet'];
+const DS=[[.10,.40,.40,.10],[.30,.45,.20,.05],[.22,.55,.15,.08],[.70,.22,.04,.04],[0,.70,.25,.05]],CPM=[6.5,9.5,5.5,14,11],CTR=[.0012,.0006,.0035,.0004,.001],VCR=[.55,.70,.38,.93,.91],VWR=[0,0,.31,0,0];
+const FMT=[['Display 300x250','Display 728x90','Video 15s'],['Video 15s','Video 30s','Display 300x250'],['Non-skip 15s','Skippable 30s','Bumper 6s'],['CTV Video 30s','CTV Video 15s','Mobile Video 20s'],['Audio 30s','Audio 15s','Audio 30s + Companion']];
+const AUD=['In-market','Affinity','Custom intent','Remarketing'],PLC=['In-stream','In-feed','Shorts','Premium app'],NAMES=['Spring Launch','Always-on','Festive Push','Winter Reach','Core Range','New Variant'];
+const BEH=['ud','del','over','up','ot','del','pause','ud','over','up','del','ot','del','pause','up','over','ud','ot','del','up','over','ot'];
+const NOM={ud:[1.03,1.18],del:[1.02,1],over:[1.2,1],up:[.84,1],ot:[.97,1],pause:[1.02,1]},TGT={ud:'Under-Delivered',del:'Delivered',over:'Over-Delivered',up:'Under-Pacing',ot:'On-Track',pause:'Delivered'};
+const N0=Date.UTC(2026,8,21),date=i=>new Date(N0+i*864e5).toISOString().slice(0,10);
+const Pn3=l=>1-Math.exp(-l)*(1+l+l*l/2);
+function status(bc,ax,av,bi){
+ if(bc==='Paused - Client Request')return'Paused-Client Request';
+ if(ax>1.05)return'Over-Delivered';
+ if(av>.99)return ax>=.95?'Delivered':'Under-Delivered';
+ if(bi>=.99)return ax>=.95?'Delivered':'Under-Delivered';
+ if(ax>=.95)return'Delivered';
+ if(bi-ax>.05)return'Under-Pacing';
+ if(av-ax>.05)return'Under-Pacing';
+ return'On-Track'}
+const ex=(m,em,f,c)=>{const pt=c.plan*f,l=pt*m/c.pop,lp=pt/c.pop;return status('Active',Pn3(l)/(em*Pn3(lp)),(1-Math.exp(-l))/(1-Math.exp(-lp)),m)};
+const ok=(m,em,f,c,t)=>[-.015,0,.015].every(e=>ex(m+e,em,f,c)===t);
+const norm=(w,b)=>{const k=w.reduce((a,x,i)=>a+x*b[i],0);return b.map(x=>x/k)};
+const C=[];
+for(let i=0;i<22;i++){
+ const p=i%5,a=i%6,beh=BEH[i],len=Math.round(U(30,75)),st=Math.round(beh==='pause'?U(0,22):U(0,Math.min(58,86-len*.4)));
+ const budget=Math.round(U(120,900))*1000,pcpm=CPM[p]*U(.92,1.1),plan=budget/pcpm*1000,pop=plan/(beh==='ot'?U(1,1.5):U(1.8,3.6));
+ const pd=beh==='pause'?st+Math.round(len*U(.5,.7)):999,endv=Math.min(st+len-1,89,pd-1),f=Math.min(1,(endv-st+1)/len);
+ const c={i,id:'NV-'+String(i+101),name:A[a].replace('NOVA ','')+' · '+NAMES[i%6]+' · '+P[p].replace('The Trade Desk','TTD'),p,a,obj:OBJ[i%4],st,len,budget,plan,pcpm,pop,beh,pause:beh==='pause',pd,em:1,m:1};
+ let [m,em]=NOM[beh];
+ if(!ok(m,em,f,c,TGT[beh])){let b=null;for(const e of [em,1,1.1,1.2,1.3]){for(let d=0;d<=70&&!b;d++)for(const sg of [1,-1]){const mm=m+sg*d*.01;if(mm>.6&&mm<1.5&&ok(mm,e,f,c,TGT[beh])){b=[mm,e];break}}if(b)break}if(b)[m,em]=b}
+ c.m=m;c.em=em;
+ const w=[.5,.3,.2].map(x=>x*U(.8,1.2));const sw=w.reduce((x,y)=>x+y);c.cw=w.map(x=>x/sw);c.cc=norm(c.cw,[1.2,1,.7]);c.cv=norm(c.cw,[1.1,1,.85]);
+ const aw=[0,0,0,0].map(()=>U(.5,1.5)),sa=aw.reduce((x,y)=>x+y);c.aw=aw.map(x=>x/sa);c.ac=norm(c.aw,[.9,1.1,1.25,1.3]);c.av=norm(c.aw,[1.1,1,.9,.8]);
+ const pw=[0,0,0,0].map(()=>U(.5,1.5)),sp=pw.reduce((x,y)=>x+y);c.pw=pw.map(x=>x/sp);c.pc=norm(c.pw,[.9,1.1,1.3,.8]);c.pv=norm(c.pw,[1.15,.95,.85,1.05]);
+ c.fm=FMT[p];c.cr=c.fm.map((n,k)=>({id:'CR-'+(i+101)+String.fromCharCode(65+k),n,w:c.cw[k],mc:c.cc[k],mv:c.cv[k]}));
+ const disc=Math.round(U(-.09,.09)*1000)/1000;c.disc=disc;const ad=Math.abs(disc);c.trk=ad<.03?'Pass':ad<.06?'Warning':'Fail';c.qa=R()<.85?'Pass':'Fail';c.val=c.trk==='Pass'&&c.qa==='Pass'?'Pass':(c.trk==='Fail'||c.qa==='Fail')?'Fail':'Review';
+ c.cf=U(.92,1.1);c.ci=new Array(90).fill(0);c.cs=new Array(90).fill(0);C.push(c)}
+const rows=[];
+for(const c of C){const ph=R()*6;
+ for(let d=c.st;d<=Math.min(c.st+c.len-1,89,c.pd-1);d++){
+  const base=c.plan/c.len*c.m*(1+.12*Math.sin(d*2*Math.PI/7+ph))*U(.94,1.06);
+  DS[c.p].forEach((sh,k)=>{if(!sh)return;const imp=Math.round(base*sh*U(.93,1.07));if(!imp)return;
+   const cpm=c.pcpm*c.cf*U(.96,1.04),clk=Math.round(imp*CTR[c.p]*[.4,1.3,.9,1][k]*U(.85,1.15)),cmp=Math.min(imp,Math.round(imp*VCR[c.p]*[1,.93,.88,.9][k]*U(.9,1.1))),vw=Math.round(imp*VWR[c.p]*U(.9,1.1)),spd=imp*cpm/1000;
+   rows.push({c:c.i,p:c.p,a:c.a,d,v:k,imp,clk,cmp,vw,spd});c.ci[d]+=imp;c.cs[d]+=spd})}
+ for(let d=1;d<90;d++){c.ci[d]+=c.ci[d-1];c.cs[d]+=c.cs[d-1]}}
+const M=(c,x)=>{if(x<c.st)return null;const imp=c.ci[x],pt=c.plan*Math.min(1,(x-c.st+1)/c.len),l=imp/c.pop,lp=pt/c.pop,bi=imp/pt,av=(1-Math.exp(-l))/(1-Math.exp(-lp)),ax=Pn3(l)/(c.em*Pn3(lp)),bc=c.pause&&x>=c.pd?'Paused - Client Request':'Active';return{imp,pt,bi,av,ax,bc,s:status(bc,ax,av,bi)}};
+return{P,A,DEV,AUD,PLC,C,rows,date,status,M,N0,Pn3}})();
+</script>
+<script>
+/* ===== VISUALIZATION LAYER ===== */
+const {P,A,DEV,AUD,PLC,C,date,M}=DM,RW=DM.rows;
+const SC={'Delivered':'#22c55e','Over-Delivered':'#a855f7','Under-Delivered':'#ef4444','Under-Pacing':'#f59e0b','On-Track':'#22d3ee','Paused-Client Request':'#64748b'};
+const PC=['#22d3ee','#8b5cf6','#ef4444','#22c55e','#f59e0b'],ST=Object.keys(SC);
+const $=id=>document.getElementById(id),nf=n=>n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':n.toFixed(0),mf=n=>'$'+nf(n),pf=(n,d=1)=>(n*100).toFixed(d)+'%',cp=n=>'$'+n.toFixed(2);
+const PG=[['overview','Executive Overview'],['status','Reach & Delivery Status'],['pacing','Pacing & Budget'],['platforms','Cross-Platform'],['yt','YouTube'],['ott','OTT & CTV'],['creative','Creatives'],['qc','Reconciliation & QC'],['about','About Project']];
+const S={pg:'overview',f:30,t:89,p:'',a:'',c:'',q:'',st:'',cmp:new Set([0,1,2,3,4]),sort:{}};
+let Q=[],CH=[],LT=null,MC=null;
+Chart.defaults.color='#8b9ab5';Chart.defaults.borderColor='rgba(255,255,255,.07)';Chart.defaults.font.size=11;
+const chip=s=>`<span class="ch" style="background:${SC[s]||'#334155'}">${s}</span>`;
+const kpi=(l,v,tip,d,inv)=>`<div class="k"><span title="${tip}">${l}</span><b>${v}</b>${d==null||!isFinite(d)?'':`<i class="${(d>=0)!==!!inv?'up':'dn'}">${d>=0?'▲':'▼'} ${Math.abs(d*100).toFixed(1)}% vs prior period</i>`}</div>`;
+const dl=(a,b)=>b?a/b-1:null;
+function agg(rs){const a={imp:0,clk:0,spd:0,cmp:0,vw:0,rc:0},b={};for(const r of rs){a.imp+=r.imp;a.clk+=r.clk;a.spd+=r.spd;a.cmp+=r.cmp;a.vw+=r.vw;b[r.c]=(b[r.c]||0)+r.imp}for(const k in b){const c=C[k];a.rc+=c.pop*(1-Math.exp(-b[k]/c.pop))}a.fq=a.rc?a.imp/a.rc:0;a.cpm=a.imp?a.spd/a.imp*1e3:0;a.ctr=a.imp?a.clk/a.imp:0;a.cpc=a.clk?a.spd/a.clk:0;a.vcr=a.imp?a.cmp/a.imp:0;a.vr=a.imp?a.vw/a.imp:0;a.cpv=a.vw?a.spd/a.vw:0;return a}
+const by=(rs,fn)=>{const m={};for(const r of rs){const k=fn(r);(m[k]=m[k]||[]).push(r)}const o={};for(const k in m)o[k]=agg(m[k]);return o};
+function chart(title,type,labels,ds,o={}){const id='cv'+Q.length;Q.push(()=>CH.push(new Chart($(id),{type,data:{labels,datasets:ds},options:Object.assign({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:ds.length>1||type==='doughnut',labels:{boxWidth:10}}},scales:type==='doughnut'?{}:{x:{stacked:!!o.stack,grid:{display:false}},y:{stacked:!!o.stack,beginAtZero:true},...(o.y1?{y1:{position:'right',grid:{display:false},beginAtZero:true}}:{})}},o.opt||{})})));return `<div class="c${o.w?' w':''}"><h3>${title}</h3><div class="cw"><canvas id="${id}"></canvas></div></div>`}
+const ds=(l,d,c,x={})=>Object.assign({label:l,data:d,backgroundColor:c,borderColor:c,borderWidth:2,tension:.3,pointRadius:0},x);
+function table(id,cols,data,click=true){const so=S.sort[id];if(so)data=[...data].sort((x,y)=>{const a=x[so.k],b=y[so.k];return(typeof a==='string'?a.localeCompare(b):a-b)*so.d});LT={id,cols,data};
+return `<div class="tw"><table><thead><tr>${cols.map(c=>`<th data-t="${id}" data-k="${c.k}">${c.l}${so&&so.k===c.k?so.d>0?' ▲':' ▼':''}</th>`).join('')}</tr></thead><tbody>${data.map(r=>`<tr ${click&&r.ci!=null?`data-ci="${r.ci}"`:''}>${cols.map(c=>`<td>${c.h?c.h(r):c.f?c.f(r[c.k],r):r[c.k]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+const hm=(cs,pts,fn)=>`<div class="tw"><table class="hm"><tbody>${cs.map(c=>`<tr><td>${c.name.slice(0,34)}</td>${pts.map(x=>{const r=fn(c,x);return `<td style="background:${r[0]}" title="${date(x)}: ${r[2]}">${r[1]}</td>`}).join('')}</tr>`).join('')}<tr><td></td>${pts.map(x=>`<td style="color:var(--mu);height:auto">${date(x).slice(5)}</td>`).join('')}</tr></tbody></table></div>`;
+function ctx(lock){let cs=C.filter(c=>(S.p===''||c.p==S.p)&&(S.a===''||c.a==S.a)&&(S.c===''||c.i==S.c)&&(!S.q||(c.name+c.id).toLowerCase().includes(S.q.toLowerCase())));if(lock!=null)cs=cs.filter(c=>c.p===lock);const ids=new Set(cs.map(c=>c.i)),n=S.t-S.f+1;
+ const R=RW.filter(r=>ids.has(r.c)&&r.d>=S.f&&r.d<=S.t),PR=RW.filter(r=>ids.has(r.c)&&r.d>=S.f-n&&r.d<S.f);
+ const live=cs.filter(c=>M(c,S.t));return{cs,live,R,PR,A:agg(R),PA:agg(PR),days:Array.from({length:n},(_,i)=>S.f+i)}}
+const pts=()=>Array.from({length:12},(_,i)=>S.t-77+i*7).filter(x=>x>=0);
+function camRows(x){return x.live.map(c=>{const m=M(c,S.t),cr=agg(x.R.filter(r=>r.c===c.i));return{ci:c.i,id:c.id,name:c.name,plat:P[c.p],adv:A[c.a],obj:c.obj,budget:c.budget,spend:c.cs[S.t],util:c.cs[S.t]/c.budget,imp:cr.imp,ctr:cr.ctr,cpm:cr.cpm,vcr:cr.vcr,reach:cr.rc,fq:cr.fq,bc:m.bc,av:m.av,bi:m.bi,ax:m.ax,s:m.s,pace:m.bi}})}
+const empty=()=>'<div class="note">No campaigns match the current filters or the platform filter excludes this view.</div>';
+/* ---- PAGES ---- */
+const PGS={
+overview(){const x=ctx();if(!x.cs.length)return empty();const a=x.A,pa=x.PA,rs=camRows(x),sc={};ST.forEach(s=>sc[s]=0);rs.forEach(r=>sc[r.s]++);
+ const bud=x.cs.reduce((t,c)=>t+c.budget,0),pl=x.live.reduce((t,c)=>t+M(c,S.t).pt,0),dv=x.live.reduce((t,c)=>t+c.ci[S.t],0),dd=by(x.R,r=>r.d),pp=by(x.R,r=>r.p),ad=by(x.R,r=>r.a);
+ const top=[...rs].sort((p,q)=>q.imp-p.imp).slice(0,8),pk=Object.keys(pp);
+ return `<h1>Executive Campaign Overview</h1><div class="sub">Programmatic delivery across ${x.cs.length} campaigns · ${date(S.f)} to ${date(S.t)}</div><div class="kp">${kpi('Campaigns',x.cs.length,'Campaigns matching filters')}${kpi('Booked budget',mf(bud),'Full-flight booked budget')}${kpi('Media spend',mf(a.spd),'Spend in selected range',dl(a.spd,pa.spd))}${kpi('Impressions',nf(a.imp),'Delivered impressions in range',dl(a.imp,pa.imp))}${kpi('Est. unique reach',nf(a.rc),'Modelled: sum over campaigns of audience × (1 − e^(−impressions ÷ audience))',dl(a.rc,pa.rc))}${kpi('Avg frequency',a.fq.toFixed(2),'Impressions ÷ estimated reach',dl(a.fq,pa.fq))}${kpi('Blended CPM',cp(a.cpm),'Spend ÷ impressions × 1000',dl(a.cpm,pa.cpm),1)}${kpi('Delivery %',pf(dv/pl),'Cumulative impressions ÷ planned impressions to date')}</div>
+ <div class="g">${chart('Daily impressions and spend','line',x.days.map(date),[ds('Impressions',x.days.map(d=>dd[d]?.imp||0),'#22d3ee'),ds('Spend ($)',x.days.map(d=>dd[d]?.spd||0),'#f59e0b',{yAxisID:'y1'})],{y1:1,w:1})}
+ ${chart('Platform impressions contribution','doughnut',pk.map(k=>P[k]),[{data:pk.map(k=>pp[k].imp),backgroundColor:PC,borderWidth:0}])}
+ ${chart('Campaign delivery status','doughnut',ST,[{data:ST.map(s=>sc[s]),backgroundColor:ST.map(s=>SC[s]),borderWidth:0}])}
+ ${chart('Budget utilization by advertiser (%)','bar',Object.keys(ad).map(k=>A[k]),[ds('Utilization',Object.keys(ad).map(k=>{const cc=x.live.filter(c=>c.a==k);return+(cc.reduce((t,c)=>t+c.cs[S.t],0)/cc.reduce((t,c)=>t+c.budget,0)*100).toFixed(1)}),'#8b5cf6')],{opt:{indexAxis:'y'}})}
+ ${chart('Top campaigns by impressions','bar',top.map(r=>r.id),[ds('Impressions',top.map(r=>r.imp),'#22c55e')])}
+ <div class="c w"><h3>Campaign health overview (click a row to drill down)</h3>${table('ov',[{k:'id',l:'ID'},{k:'name',l:'Campaign'},{k:'plat',l:'Platform'},{k:'imp',l:'Impressions',f:nf},{k:'spend',l:'Spend',f:mf},{k:'util',l:'Budget used',h:r=>`<div class="pb"><i style="width:${Math.min(100,r.util*100)}%;background:#8b5cf6"></i></div>${pf(r.util,0)}`},{k:'bi',l:'Delivery',f:pf},{k:'s',l:'Status',h:r=>chip(r.s)}],rs)}</div></div>`},
+status(){const x=ctx();if(!x.cs.length)return empty();const all=camRows(x),rs=S.st?all.filter(r=>r.s===S.st):all,sc={};ST.forEach(s=>sc[s]=all.filter(r=>r.s===s).length);const srt=[...rs].sort((p,q)=>q.ax-p.ax);
+ const pl=[...new Set(all.map(r=>r.plat))];
+ return `<h1>Effective Reach & Campaign Delivery Status</h1><div class="sub">Status as of ${date(S.t)} · click a status card to filter · click again to clear</div><div class="kp">${ST.map(s=>`<div class="k cl${S.st===s?' sel':''}" data-st="${s}"><span title="Campaigns classified ${s}">${s}</span><b style="color:${SC[s]}">${sc[s]}</b></div>`).join('')}</div>
+ <div class="g">${chart('Status-wise campaign count','bar',ST,[ds('Campaigns',ST.map(s=>sc[s]),ST.map(s=>SC[s]))])}
+ ${chart('Delivered vs under-delivered by platform','bar',pl,[ds('Delivered / Over-Delivered',pl.map(p=>all.filter(r=>r.plat===p&&(r.s==='Delivered'||r.s==='Over-Delivered')).length),'#22c55e'),ds('Under-Delivered / Under-Pacing',pl.map(p=>all.filter(r=>r.plat===p&&(r.s==='Under-Delivered'||r.s==='Under-Pacing')).length),'#ef4444')],{stack:1})}
+ ${chart('Effective reach % by campaign','bar',srt.map(r=>r.id),[ds('Effective reach %',srt.map(r=>+(r.ax*100).toFixed(1)),srt.map(r=>SC[r.s]))],{w:1})}
+ <div class="c w"><h3>Campaign status heatmap (weekly as-of snapshots)</h3>${hm(rs.map(r=>C[r.ci]),pts(),(c,xx)=>{const m=M(c,xx);return m?[SC[m.s],'',m.s]:['#1b2640','','Not started']})}<div class="sub" style="margin-top:6px">${ST.map(chip).join(' ')}</div></div>
+ <div class="c w"><h3>Delivery status engine: campaign detail</h3>${table('st',[{k:'id',l:'ID'},{k:'name',l:'Campaign'},{k:'bc',l:'Pause status (BC)'},{k:'av',l:'Booked reach ach. (AV)',f:pf},{k:'bi',l:'Booked imp. delivery (BI)',f:pf},{k:'ax',l:'Effective reach (AX)',f:pf},{k:'s',l:'Status',h:r=>chip(r.s)}],rs)}</div>
+ <div class="c w"><h3>Business logic (JavaScript translation of the Excel formula)</h3><pre>function status(bc, ax, av, bi) {   // ax = AX, av = AV, bi = BI as numeric ratios
+  if (bc === 'Paused - Client Request') return 'Paused-Client Request';
+  if (ax > 1.05) return 'Over-Delivered';
+  if (av > 0.99)  return ax >= 0.95 ? 'Delivered' : 'Under-Delivered';
+  if (bi >= 0.99) return ax >= 0.95 ? 'Delivered' : 'Under-Delivered';
+  if (ax >= 0.95) return 'Delivered';
+  if (bi - ax > 0.05) return 'Under-Pacing';
+  if (av - ax > 0.05) return 'Under-Pacing';
+  return 'On-Track';
+}</pre></div></div>`},
+pacing(){const x=ctx();if(!x.cs.length)return empty();const rs=camRows(x).map(r=>{const c=C[r.ci],m=M(c,S.t),ed=c.st+c.len-1,left=Math.max(0,ed-S.t),el=S.t-c.st+1,live=!(c.pause&&S.t>=c.pd),rt=live?c.ci[S.t]/el:0,rtS=live?c.cs[S.t]/el:0;return{...r,rem:c.budget-c.cs[S.t],cum:c.ci[S.t],pt:m.pt,fi:c.ci[S.t]+rt*left,fs:c.cs[S.t]+rtS*left,need:left?(c.budget-c.cs[S.t])/left:0,alert:m.bi<.9?'Under-pacing':m.bi>1.1?'Over-pacing':'OK'}});
+ const T=k=>rs.reduce((t,r)=>t+r[k],0),dd=by(x.R,r=>r.d),top=[...rs].sort((p,q)=>q.budget-p.budget).slice(0,10),wl=rs.filter(r=>r.alert!=='OK');
+ return `<h1>Campaign Pacing & Budget Intelligence</h1><div class="sub">As of ${date(S.t)}. Forecasts extend the average daily run-rate to flight end.</div><div class="kp">${kpi('Booked budget',mf(T('budget')),'Full-flight booked budget')}${kpi('Actual spend',mf(T('spend')),'Cumulative spend to date')}${kpi('Remaining budget',mf(T('rem')),'Booked budget − actual spend')}${kpi('Budget utilization',pf(T('spend')/T('budget')),'Spend ÷ booked budget')}${kpi('Planned impressions',nf(T('pt')),'Pro-rated plan to date')}${kpi('Actual impressions',nf(T('cum')),'Cumulative delivered')}${kpi('Forecast final spend',mf(T('fs')),'Spend to date + run-rate × days left')}${kpi('Forecast final impr.',nf(T('fi')),'Impressions to date + run-rate × days left')}${kpi('Required daily spend',mf(T('need')),'Remaining budget ÷ days left, summed over live flights')}${kpi('Pacing alerts',wl.length,'Campaigns below 90% or above 110% of plan')}</div>
+ <div class="g">${chart('Planned vs actual cumulative impressions','line',x.days.map(date),[ds('Planned',x.days.map(d=>x.live.reduce((t,c)=>t+(d>=c.st?c.plan*Math.min(1,(d-c.st+1)/c.len):0),0)),'#f59e0b',{borderDash:[5,4]}),ds('Actual',x.days.map(d=>x.live.reduce((t,c)=>t+c.ci[d],0)),'#22d3ee')])}
+ ${chart('Daily spend trend ($)','bar',x.days.map(date),[ds('Spend',x.days.map(d=>dd[d]?.spd||0),'#8b5cf6')])}
+ ${chart('Forecast vs booked budget (top 10 by budget)','bar',top.map(r=>r.id),[ds('Booked',top.map(r=>r.budget),'#64748b'),ds('Forecast final spend',top.map(r=>r.fs),'#22d3ee')])}
+ <div class="c"><h3>Budget utilization</h3><div class="tw" style="max-height:250px">${[...rs].sort((p,q)=>q.util-p.util).map(r=>`<div class="row"><span>${r.name.slice(0,30)}</span><div class="pb"><i style="width:${Math.min(100,r.util*100)}%;background:${r.util>1?'#ef4444':'#22d3ee'}"></i></div><b>${pf(r.util,0)}</b></div>`).join('')}</div></div>
+ <div class="c w"><h3>Campaign pacing heatmap (impressions ÷ plan, weekly)</h3>${hm(rs.map(r=>C[r.ci]),pts(),(c,xx)=>{const m=M(c,xx);if(!m)return['#1b2640','','Not started'];const b=m.bi,col=b<.9?'#f59e0b':b>1.1?'#a855f7':'#22c55e';return[col,Math.round(b*100),pf(b,0)]})}</div>
+ <div class="c w"><h3>Pacing table and alerts</h3>${table('pc',[{k:'id',l:'ID'},{k:'name',l:'Campaign'},{k:'budget',l:'Booked',f:mf},{k:'spend',l:'Spend',f:mf},{k:'rem',l:'Remaining',f:mf},{k:'pace',l:'Pacing',f:pf},{k:'fs',l:'Fcst spend',f:mf},{k:'need',l:'Req. daily $',f:mf},{k:'alert',l:'Alert',h:r=>`<span class="ch" style="background:${r.alert==='OK'?'#22c55e':r.alert==='Under-pacing'?'#f59e0b':'#a855f7'}">${r.alert}</span>`}],rs)}</div></div>`},
+platforms(){const x=ctx();if(!x.cs.length)return empty();const pp=by(x.R,r=>r.p),ks=Object.keys(pp).filter(k=>S.cmp.has(+k)),rk=[...ks].sort((a,b)=>pp[b].imp-pp[a].imp),dd=by(x.R,r=>r.p+'|'+r.d);
+ return `<h1>Cross-Platform Media Performance</h1><div class="sub">Tick platforms to compare side by side</div><div class="note">${P.map((p,i)=>`<label style="margin-right:14px"><input type="checkbox" data-cmp="${i}" ${S.cmp.has(i)?'checked':''}> ${p}</label>`).join('')}</div>
+ <div class="g">${chart('Impressions contribution','doughnut',ks.map(k=>P[k]),[{data:ks.map(k=>pp[k].imp),backgroundColor:PC,borderWidth:0}])}${chart('Spend distribution','doughnut',ks.map(k=>P[k]),[{data:ks.map(k=>pp[k].spd),backgroundColor:PC,borderWidth:0}])}
+ ${chart('Impressions','bar',ks.map(k=>P[k]),[ds('Impressions',ks.map(k=>pp[k].imp),PC)])}${chart('CPM ($)','bar',ks.map(k=>P[k]),[ds('CPM',ks.map(k=>+pp[k].cpm.toFixed(2)),PC)])}
+ ${chart('Reach and frequency','bar',ks.map(k=>P[k]),[ds('Est. reach',ks.map(k=>pp[k].rc),'#22d3ee'),ds('Avg frequency',ks.map(k=>+pp[k].fq.toFixed(2)),'#f59e0b',{type:'line',yAxisID:'y1'})],{y1:1})}
+ ${chart('Daily impressions by platform','line',x.days.map(date),ks.map(k=>ds(P[k],x.days.map(d=>dd[k+'|'+d]?.imp||0),PC[k])))}
+ <div class="c w"><h3>Platform performance ranking</h3>${table('pl',[{k:'rk',l:'#'},{k:'n',l:'Platform'},{k:'imp',l:'Impressions',f:nf},{k:'rc',l:'Reach',f:nf},{k:'spd',l:'Spend',f:mf},{k:'cpm',l:'CPM',f:cp},{k:'ctr',l:'CTR',f:v=>pf(v,2)},{k:'cpc',l:'CPC',f:cp},{k:'vcr',l:'Completion',f:pf},{k:'fq',l:'Frequency',f:v=>v.toFixed(2)}],rk.map((k,i)=>({rk:i+1,n:P[k],...pp[k]})),false)}</div></div>`},
+yt(){const x=ctx(2);if(!x.cs.length)return empty();const a=x.A,pa=x.PA,rs=camRows(x),cm=by(x.R,r=>r.c),dd=by(x.R,r=>r.d),dv=by(x.R,r=>r.v),cr=split(x,'cr'),au=split(x,'aud'),pl=split(x,'plc'),sc={};ST.forEach(s=>sc[s]=rs.filter(r=>r.s===s).length);
+ return `<h1>YouTube Advertising Analytics</h1><div class="sub">DV360-managed YouTube campaigns</div><div class="kp">${kpi('Impressions',nf(a.imp),'Delivered impressions',dl(a.imp,pa.imp))}${kpi('Views',nf(a.vw),'Qualifying views',dl(a.vw,pa.vw))}${kpi('View rate',pf(a.vr),'Views ÷ impressions')}${kpi('Completion rate',pf(a.vcr),'Completed views ÷ impressions')}${kpi('Spend',mf(a.spd),'Media cost',dl(a.spd,pa.spd))}${kpi('CPM',cp(a.cpm),'Spend ÷ impressions × 1000',dl(a.cpm,pa.cpm),1)}${kpi('CPV',cp(a.cpv),'Spend ÷ views',dl(a.cpv,pa.cpv),1)}${kpi('CTR',pf(a.ctr,2),'Clicks ÷ impressions')}${kpi('Clicks',nf(a.clk),'Total clicks')}</div>
+ <div class="g">${chart('Campaign-wise impressions and views','bar',rs.map(r=>r.id),[ds('Impressions',rs.map(r=>cm[r.ci].imp),'#22d3ee'),ds('Views',rs.map(r=>cm[r.ci].vw),'#8b5cf6')])}
+ ${chart('Daily impressions and views','line',x.days.map(date),[ds('Impressions',x.days.map(d=>dd[d]?.imp||0),'#22d3ee'),ds('Views',x.days.map(d=>dd[d]?.vw||0),'#22c55e')])}
+ ${chart('Device-wise impressions','doughnut',DEV,[{data:DEV.map((_,k)=>dv[k]?.imp||0),backgroundColor:PC,borderWidth:0}])}
+ ${chart('Creative-wise CTR (%)','bar',cr.map(r=>r.n),[ds('CTR',cr.map(r=>+(r.ctr*100).toFixed(3)),'#f59e0b')],{opt:{indexAxis:'y'}})}
+ ${chart('Video completion funnel','bar',['Impressions','Views','Completes','Clicks'],[ds('Volume',[a.imp,a.vw,a.cmp,a.clk],['#22d3ee','#8b5cf6','#22c55e','#f59e0b'])],{opt:{indexAxis:'y',scales:{x:{type:'logarithmic'}}}})}
+ ${chart('Audience view rate (%)','bar',au.map(r=>r.n),[ds('View rate',au.map(r=>+(r.vr*100).toFixed(2)),'#8b5cf6')])}
+ ${chart('Placement impressions','bar',pl.map(r=>r.n),[ds('Impressions',pl.map(r=>r.imp),'#22c55e')])}
+ ${chart('Campaign delivery status','doughnut',ST,[{data:ST.map(s=>sc[s]),backgroundColor:ST.map(s=>SC[s]),borderWidth:0}])}</div>`},
+ott(){const x=ctx(3);if(!x.cs.length)return empty();const a=x.A,pa=x.PA,rs=camRows(x),dv=by(x.R,r=>r.v),dd=by(x.R,r=>r.d),cm=by(x.R,r=>r.c),rk=[...rs].sort((p,q)=>q.imp-p.imp);
+ return `<h1>OTT & CTV Campaign Intelligence</h1><div class="sub">The Trade Desk OTT / CTV campaigns</div><div class="kp">${kpi('Impressions',nf(a.imp),'Delivered impressions',dl(a.imp,pa.imp))}${kpi('Est. unique reach',nf(a.rc),'Modelled reach',dl(a.rc,pa.rc))}${kpi('Avg frequency',a.fq.toFixed(2),'Impressions ÷ reach')}${kpi('Video completes',nf(a.cmp),'Completed views',dl(a.cmp,pa.cmp))}${kpi('Completion rate',pf(a.vcr),'Completes ÷ impressions')}${kpi('Spend',mf(a.spd),'Media cost',dl(a.spd,pa.spd))}${kpi('CPM',cp(a.cpm),'Spend ÷ impressions × 1000',dl(a.cpm,pa.cpm),1)}</div>
+ <div class="g">${chart('Device contribution','doughnut',DEV,[{data:DEV.map((_,k)=>dv[k]?.imp||0),backgroundColor:PC,borderWidth:0}])}${chart('Daily delivery trend','line',x.days.map(d=>date(d)),[ds('Impressions',x.days.map(d=>dd[d]?.imp||0),'#22d3ee')])}
+ ${chart('Campaign-wise reach','bar',rs.map(r=>r.id),[ds('Est. reach',rs.map(r=>cm[r.ci].rc),'#8b5cf6')])}${chart('Frequency analysis','bar',rs.map(r=>r.id),[ds('Avg frequency',rs.map(r=>+cm[r.ci].fq.toFixed(2)),'#f59e0b')])}
+ ${chart('Completion rate by campaign (%)','bar',rs.map(r=>r.id),[ds('Completion',rs.map(r=>+(cm[r.ci].vcr*100).toFixed(1)),'#22c55e')])}
+ <div class="c"><h3>OTT campaign performance ranking</h3>${table('ot',[{k:'id',l:'ID'},{k:'name',l:'Campaign'},{k:'imp',l:'Impr.',f:nf},{k:'reach',l:'Reach',f:nf},{k:'fq',l:'Freq',f:v=>v.toFixed(2)},{k:'vcr',l:'VCR',f:pf},{k:'cpm',l:'CPM',f:cp}],rk)}</div></div>`},
+creative(){const x=ctx();if(!x.cs.length)return empty();const cr=split(x,'cr'),fm={};cr.forEach(r=>{const f=r.n.split(' ')[0];const o=fm[f]=fm[f]||{imp:0,clk:0,cmp:0};o.imp+=r.imp;o.clk+=r.clk;o.cmp+=r.cmp});const fk=Object.keys(fm),top=[...cr].sort((p,q)=>q.ctr-p.ctr).slice(0,10),t3=[...cr].sort((p,q)=>q.imp-p.imp).slice(0,3),dd=by(x.R,r=>r.c+'|'+r.d);
+ return `<h1>Creative Performance Intelligence</h1><div class="sub">${cr.length} creatives across ${x.cs.length} campaigns (campaign totals allocated by creative weights)</div><div class="g">
+ ${chart('Top creatives by CTR (%)','bar',top.map(r=>r.id),[ds('CTR',top.map(r=>+(r.ctr*100).toFixed(3)),'#22d3ee')])}${chart('Format-wise CTR and completion (%)','bar',fk,[ds('CTR',fk.map(k=>+(fm[k].clk/fm[k].imp*100).toFixed(3)),'#f59e0b'),ds('Completion',fk.map(k=>+(fm[k].cmp/fm[k].imp*100).toFixed(1)),'#22c55e',{yAxisID:'y1'})],{y1:1})}
+ ${chart('Creative delivery trend (top 3 by impressions)','line',x.days.map(date),t3.map((r,i)=>ds(r.id,x.days.map(d=>(dd[r.c+'|'+d]?.imp||0)*r.w),PC[i])),{w:1})}
+ <div class="c w"><h3>Creative performance ranking</h3>${table('cr',[{k:'id',l:'Creative ID'},{k:'n',l:'Creative name'},{k:'cn',l:'Campaign'},{k:'imp',l:'Impressions',f:nf},{k:'clk',l:'Clicks',f:nf},{k:'ctr',l:'CTR',f:v=>pf(v,2)},{k:'vcr',l:'VCR',f:pf},{k:'spd',l:'Spend',f:mf},{k:'cpm',l:'CPM',f:cp}],cr.map(r=>({...r,cn:C[r.c].id})),false)}</div></div>`},
+qc(){const x=ctx();if(!x.cs.length)return empty();const cm=by(x.R,r=>r.c),rs=x.cs.filter(c=>cm[c.i]).map(c=>{const i=cm[c.i].imp,t=Math.round(i*(1+c.disc));return{ci:c.i,id:c.id,name:c.name,plat:P[c.p],pi:i,ti:t,diff:t-i,dp:c.disc,trk:c.trk,qa:c.qa,val:c.val}}),pp={};rs.forEach(r=>{const o=pp[r.plat]=pp[r.plat]||{a:0,b:0};o.a+=r.pi;o.b+=r.ti});const cnt=(k)=>['Pass','Warning','Fail'].map(v=>rs.filter(r=>r[k]===v).length);const pk=Object.keys(pp),vc=['Pass','Review','Fail'].map(v=>rs.filter(r=>r.val===v).length),bd=r=>`<span class="ch" style="background:${{Pass:'#22c55e',Warning:'#f59e0b',Review:'#f59e0b',Fail:'#ef4444'}[r]}">${r}</span>`;
+ return `<h1>Campaign Reconciliation & Quality Control</h1><div class="sub">Platform-reported vs third-party measurement impressions · tolerance ±3%, warning to ±6%</div><div class="g">
+ ${chart('Platform vs measurement impressions','bar',pk,[ds('Platform',pk.map(k=>pp[k].a),'#22d3ee'),ds('Third-party',pk.map(k=>pp[k].b),'#8b5cf6')])}${chart('Discrepancy % by campaign','bar',rs.map(r=>r.id),[ds('Discrepancy %',rs.map(r=>+(r.dp*100).toFixed(2)),rs.map(r=>Math.abs(r.dp)<.03?'#22c55e':Math.abs(r.dp)<.06?'#f59e0b':'#ef4444'))])}
+ ${chart('Tracking validation','doughnut',['Pass','Warning','Fail'],[{data:cnt('trk'),backgroundColor:['#22c55e','#f59e0b','#ef4444'],borderWidth:0}])}${chart('QC validation (tracking + creative QA)','doughnut',['Pass','Review','Fail'],[{data:vc,backgroundColor:['#22c55e','#f59e0b','#ef4444'],borderWidth:0}])}
+ <div class="c w"><h3>Reconciliation detail</h3>${table('qc',[{k:'id',l:'ID'},{k:'name',l:'Campaign'},{k:'pi',l:'Platform impr.',f:nf},{k:'ti',l:'3P impr.',f:nf},{k:'diff',l:'Difference',f:v=>(v>=0?'+':'')+nf(v)},{k:'dp',l:'Discrepancy %',f:v=>(v>=0?'+':'')+pf(v,2)},{k:'trk',l:'Tracking',f:bd},{k:'qa',l:'Creative QA',f:bd},{k:'val',l:'Validation',f:bd}],rs)}</div></div>`},
+about(){return `<h1>About This Project</h1><div class="sub">Independent Portfolio Project | Synthetic Data | No Confidential Client Information</div><div class="g"><div class="c"><h3>Objective</h3><p style="color:var(--mu)">Demonstrate how I would structure programmatic reporting for a large brand group: one place to check delivery, pacing, reach, platform mix, creatives and measurement quality. The brand NOVA Consumer Brands and every campaign are fictional.</p></div>
+ <div class="c"><h3>Business use cases</h3><ul class="ab"><li>Daily pacing and budget checks for trading teams</li><li>Spotting under-pacing and over-delivery early</li><li>Client reporting on reach and frequency</li><li>Reconciling platform and third-party impressions</li></ul></div>
+ <div class="c"><h3>Key analytical capabilities</h3><ul class="ab"><li><b>Delivery status engine</b> replicating an Excel IF-chain exactly, evaluated in order on numeric ratios</li><li><b>Reach model:</b> reach = audience × (1 − e^(−impressions ÷ audience)); effective reach uses a Poisson 3+ exposure share</li><li>Forecasts from average daily run-rate</li><li>Global filters, sortable tables, drill-down, CSV export</li></ul></div>
+ <div class="c"><h3>Data methodology</h3><ul class="ab"><li>22 fictional campaigns, 5 platforms, 6 advertisers, 90 days, 4 devices (about 4,000 daily rows)</li><li>Generated with a seeded random generator, so the data is the same on every load</li><li>Each campaign's delivery behaviour is calibrated so all six statuses appear</li><li>Clicks, completes, spend and reach are derived from impressions, so totals always reconcile</li></ul></div>
+ <div class="c w"><h3>Technologies</h3><p style="color:var(--mu)">HTML5, CSS3, JavaScript, Chart.js 4. The data model is a flat fact table (<b>Data model CSV</b> button) plus a campaign dimension, so it can be loaded straight into Power BI. Fictional results are not professional achievements.</p></div></div>`}};
+function split(x,key){const cm=by(x.R,r=>r.c),o={};for(const c of x.cs){const T=cm[c.i];if(!T)continue;const it=key==='cr'?c.cr.map(r=>({k:r.id,n:r.n,w:r.w,mc:r.mc,mv:r.mv})):(key==='aud'?AUD:PLC).map((n,j)=>({k:n,n,w:(key==='aud'?c.aw:c.pw)[j],mc:(key==='aud'?c.ac:c.pc)[j],mv:(key==='aud'?c.av:c.pv)[j]}));for(const s of it){const r=o[s.k]=o[s.k]||{id:s.k,n:s.n,c:c.i,w:s.w,imp:0,clk:0,cmp:0,vw:0,spd:0};r.imp+=T.imp*s.w;r.clk+=T.clk*s.w*s.mc;r.cmp+=T.cmp*s.w*s.mv;r.vw+=T.vw*s.w*s.mv;r.spd+=T.spd*s.w}}return Object.values(o).map(r=>({...r,ctr:r.imp?r.clk/r.imp:0,vcr:r.imp?r.cmp/r.imp:0,vr:r.imp?r.vw/r.imp:0,cpm:r.imp?r.spd/r.imp*1e3:0}))}
+/* ---- RENDER & EVENTS ---- */
+function render(){CH.forEach(c=>c.destroy());CH=[];Q=[];LT=null;$('v').innerHTML=PGS[S.pg]();Q.forEach(f=>f());document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===S.pg));$('f1').value=date(S.f);$('f2').value=date(S.t)}
+const toast=m=>{const t=$('ts');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)};
+const csv=(h,rs)=>[h.join(','),...rs.map(r=>r.map(v=>/[",\n]/.test(v)?'"'+String(v).replace(/"/g,'""')+'"':v).join(','))].join('\n');
+async function save(name,text){let d=null;try{d=await claude.use('downloads')}catch(e){}if(!d){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();a.remove();return toast('Saved '+name)}try{await d.save({filename:name,data:new Blob([text],{type:'text/csv'})});toast('Saved '+name)}catch(e){if(e&&e.code!=='declined')toast('Could not save the file')}}
+$('ex').onclick=()=>{if(!LT)return toast('No table on this page');const c=LT.cols.filter(k=>!k.h||k.k);save(`nova_${S.pg}_${date(S.f)}_${date(S.t)}.csv`,csv(c.map(k=>k.l),LT.data.map(r=>c.map(k=>r[k.k]))))};
+$('exd').onclick=()=>save('nova_fact_daily_performance.csv',csv(['date','campaign_id','campaign','platform','advertiser','device','impressions','clicks','completes','views','spend'],RW.map(r=>[date(r.d),C[r.c].id,C[r.c].name,P[r.p],A[r.a],DEV[r.v],r.imp,r.clk,r.cmp,r.vw,r.spd.toFixed(2)])));
+function drill(i){const c=C[i],m=M(c,S.t),rs=RW.filter(r=>r.c===i&&r.d>=S.f&&r.d<=S.t),a=agg(rs),dd=by(rs,r=>r.d),dys=[];for(let d=S.f;d<=S.t;d++)dys.push(d);
+ $('mb').innerHTML=`<button class="btn x" id="mx">Close</button><h1 style="margin-top:0">${c.name}</h1><div class="sub">${c.id} · ${A[c.a]} · ${P[c.p]} · ${c.obj} · flight ${date(c.st)} to ${date(c.st+c.len-1)} · booked ${mf(c.budget)}</div>${m?`<div class="kp">${kpi('Status',chip(m.s),'Delivery status engine result')}${kpi('Effective reach (AX)',pf(m.ax),'Effective reach vs plan')}${kpi('Reach achievement (AV)',pf(m.av),'Reach vs plan')}${kpi('Impression delivery (BI)',pf(m.bi),'Impressions vs plan to date')}${kpi('Impressions',nf(a.imp),'In selected range')}${kpi('Spend',mf(a.spd),'In selected range')}${kpi('CPM',cp(a.cpm),'Spend ÷ impressions × 1000')}${kpi('CTR',pf(a.ctr,2),'Clicks ÷ impressions')}</div>`:''}<div class="c"><h3>Daily impressions and spend</h3><div class="cw"><canvas id="mcv"></canvas></div></div>
+ <div class="c" style="margin-top:10px"><h3>Creatives</h3><table><tr><th>ID</th><th>Name</th><th>Impr.</th><th>CTR</th></tr>${c.cr.map(r=>`<tr style="cursor:default"><td>${r.id}</td><td>${r.n}</td><td>${nf(a.imp*r.w)}</td><td>${pf(a.ctr*r.mc,2)}</td></tr>`).join('')}</table></div>`;
+ $('md').classList.add('on');if(MC)MC.destroy();MC=new Chart($('mcv'),{type:'line',data:{labels:dys.map(date),datasets:[ds('Impressions',dys.map(d=>dd[d]?.imp||0),'#22d3ee'),ds('Spend ($)',dys.map(d=>dd[d]?.spd||0),'#f59e0b',{yAxisID:'y1'})]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true},y1:{position:'right',grid:{display:false},beginAtZero:true}}}});$('mx').onclick=()=>$('md').classList.remove('on')}
+$('md').onclick=e=>{if(e.target.id==='md')$('md').classList.remove('on')};document.addEventListener('keydown',e=>{if(e.key==='Escape')$('md').classList.remove('on')});
+$('v').addEventListener('click',e=>{const th=e.target.closest('th[data-t]');if(th){const id=th.dataset.t,k=th.dataset.k,o=S.sort[id];S.sort[id]={k,d:o&&o.k===k?-o.d:1};return render()}const k=e.target.closest('[data-st]');if(k){S.st=S.st===k.dataset.st?'':k.dataset.st;return render()}const tr=e.target.closest('tr[data-ci]');if(tr)drill(+tr.dataset.ci)});
+$('v').addEventListener('change',e=>{const t=e.target;if(t.dataset.cmp!=null){const i=+t.dataset.cmp;t.checked?S.cmp.add(i):S.cmp.delete(i);if(!S.cmp.size)S.cmp.add(i);render()}});
+$('nav').insertAdjacentHTML('beforeend',PG.map(([k,l])=>`<button data-p="${k}">${l}</button>`).join(''));$('nav').onclick=e=>{const b=e.target.closest('button');if(b){S.pg=b.dataset.p;render();window.scrollTo(0,0)}};
+const opt=(a,al)=>`<option value="">${al}</option>`+a.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
+$('fp').innerHTML=opt(P,'All platforms');$('fa').innerHTML=opt(A,'All advertisers');$('fc').innerHTML=opt(C.map(c=>c.id+' · '+c.name.slice(0,26)),'All campaigns');
+const idx=v=>Math.max(0,Math.min(89,Math.round((Date.parse(v)-DM.N0)/864e5)));
+$('fp').onchange=e=>{S.p=e.target.value;render()};$('fa').onchange=e=>{S.a=e.target.value;render()};$('fc').onchange=e=>{S.c=e.target.value;render()};
+$('fq').oninput=e=>{S.q=e.target.value;render()};
+$('f1').onchange=e=>{if(e.target.value){S.f=Math.min(idx(e.target.value),S.t);render()}};$('f2').onchange=e=>{if(e.target.value){S.t=Math.max(idx(e.target.value),S.f);render()}};
+$('f1').min=$('f2').min=date(0);$('f1').max=$('f2').max=date(89);
+$('fr').onchange=e=>{S.t=89;S.f=90-+e.target.value;render()};$('fr').value='60';
+$('rs').onclick=()=>{Object.assign(S,{f:30,t:89,p:'',a:'',c:'',q:'',st:''});['fp','fa','fc','fq'].forEach(i=>$(i).value='');$('fr').value='60';render()};
+render();
+</script>
+</body>
+</html>
