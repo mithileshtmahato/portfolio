@@ -35,3 +35,8 @@ Netlify: drag the folder to app.netlify.com/drop. Vercel: import the repo, frame
 
 Libraries are included in `vendor/` (Chart.js, SheetJS, jsPDF), so no CDN is needed for the tools.
 For CreativeCheck: deploy the backend (see its README) and set `window.CC_API` in `config.js`.
+
+## KPI Lab upgrade and Programmatic Academy (added)
+- `kpi-lab.html`: Fixed CPM & PG Deal calculator, the original featured calculators (status logic unchanged) and a formula library (categories A–H) with search, bookmarks and a currency selector.
+- `programmatic-academy.html` and `programmatic-academy/dv360.html`: interactive learning modules with quizzes. The DV360 page uses `<base href="../">`, so keep the folder structure.
+- Files: `kpi-fixed.js`, `kpi-library.js`, `academy.js`, `academy.css`, `academy-core.js`, `academy-dv360.js`.

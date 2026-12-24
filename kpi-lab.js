@@ -12,6 +12,7 @@ function engine(bc,ax,av,bi){
  if(rd(bi-ax)>.05)return['Under-Pacing','Rule 6: impression delivery is more than 5 percentage points ahead of effective reach.'];
  if(rd(av-ax)>.05)return['Under-Pacing','Rule 7: reach achievement is more than 5 percentage points ahead of effective reach.'];
  return['On-Track','Rule 8: none of the earlier conditions applied.']}
+window.KPIE=engine;
 const DAY=864e5,dparse=s=>s?Date.parse(s+'T00:00:00Z'):NaN;
 const CALC=[
 {id:'core',t:'Core KPI Calculator',F:['CPM = Spend ÷ Impressions × 1,000','CTR = Clicks ÷ Impressions × 100','CPC = Spend ÷ Clicks · CPV = Spend ÷ Video views','VTR = Video views ÷ Impressions × 100','VCR = Video completions ÷ Impressions × 100','CPA = Spend ÷ Conversions','Conversion rate = Conversions ÷ Clicks × 100','Average frequency = Impressions ÷ Reach'],
@@ -68,5 +69,5 @@ $('labForm').addEventListener('click',e=>{if(!isPF())return;if(e.target.id==='pf
 $('labSample').onclick=()=>load(cur,true);$('labReset').onclick=()=>load(cur,false);
 const toast=m=>{const t=$('toast');if(!t)return;t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2000)};
 $('labCopy').onclick=async()=>{const txt=cur.t+'\n'+(cur.last||[]).filter(r=>r[0]!=='_note').map(r=>r[0]+': '+(r[2]==='chip'?(r[3]||r[1]):f(r[1],r[2]))).join('\n');try{await navigator.clipboard.writeText(txt);toast('Results copied')}catch(_){const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Results copied')}catch(__){toast('Copy not available')}a.remove()}};
-load(CALC[0],false);
+const hv=(location.hash||'').replace('#lab-','');load(CALC.find(c=>'#lab-'+c.id===location.hash)||CALC[0],false);window.KPILAB={select:id=>{const c=CALC.find(x=>x.id===id);if(c)load(c,false)}};
 })();
