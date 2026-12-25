@@ -1,0 +1,10 @@
+Lesson 12 validation
+PASS New/reworked page references (5 pages), catalog route references (39 entries).
+PASS All 22 preserved legacy HTML documents unchanged apart from shared CSS/JS includes,
+     with root dv360.html base path corrected.
+PASS Shared hub and catalog JavaScript syntax.
+PASS Mock-DOM navigation, active route, repository subpath URL generation, filtering,
+     counts, mobile menu state, keyboard search, planned tracks, optional-tool checks.
+PASS Existing Academy definition IDs (foundation, dv360, ttd, cm360).
+NOT RUN Full visual/browser integration tests: browser executable not installed in
+        the execution environment. Actual GitHub Pages deployment not performed.
