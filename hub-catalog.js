@@ -49,6 +49,13 @@ window.HUB_CATALOG = [
     "status": "live"
   },
   {
+    "title": "AudienceIQ",
+    "url": "audienceiq.html",
+    "desc": "Advanced Audience Intelligence and Planning Simulator: modeled audience reach, effective frequency, overlap, cross-device incremental reach, budget optimization, scenarios and Excel reporting",
+    "group": "Audience Strategy",
+    "status": "live"
+  },
+  {
     "title": "Project archive",
     "url": "projects.html",
     "desc": "Existing project descriptions and dashboards",
