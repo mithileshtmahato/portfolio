@@ -42,13 +42,6 @@ window.HUB_CATALOG = [
     "status": "live"
   },
   {
-    "title": "DV360 deep dive",
-    "url": "programmatic-academy/dv360.html",
-    "desc": "Detailed DV360 learning modules",
-    "group": "Academy",
-    "status": "live"
-  },
-  {
     "title": "About",
     "url": "about.html",
     "desc": "Professional background and expertise.",
@@ -205,70 +198,77 @@ window.HUB_CATALOG = [
   {
     "title": "Fundamentals",
     "url": "programmatic-academy.html#curriculum/foundation",
-    "desc": "Start with the programmatic ecosystem and key advertising concepts.",
+    "desc": "Programmatic ecosystem, buying terminology and essential metrics. Foundation",
     "group": "Academy",
     "status": "live"
   },
   {
-    "title": "DV360",
-    "url": "programmatic-academy.html#lesson/dv360",
-    "desc": "Explore campaign hierarchy, buying and optimization; open the DV360 deep dive.",
+    "title": "DV360 Deep Dive",
+    "url": "programmatic-academy/dv360.html",
+    "desc": "Core DSP workflows, campaign setup, YouTube, SDF, reporting and troubleshooting. Advanced Display & Video 360 advanced",
     "group": "Academy",
     "status": "live"
   },
   {
-    "title": "TTD",
-    "url": "programmatic-academy.html#lesson/ttd",
-    "desc": "Learn the fundamentals of The Trade Desk.",
+    "title": "The Trade Desk (TTD)",
+    "url": "ttd-academy.html",
+    "desc": "Open-internet buying, deals, bidding, pacing and Kokai concepts. Advanced · 8 lessons TTD Kokai DSP",
     "group": "Academy",
     "status": "live"
   },
   {
     "title": "CM360",
-    "url": "programmatic-academy.html#lesson/cm360",
-    "desc": "Study ad serving, measurement and tracking.",
+    "url": "cm360-academy.html",
+    "desc": "Ad serving, trafficking, Floodlight, attribution, video and reconciliation. Advanced · 8 lessons",
     "group": "Academy",
     "status": "live"
   },
   {
-    "title": "GAM",
-    "url": null,
-    "desc": "Publisher-side Google Ad Manager learning track.",
+    "title": "Google Ad Manager (GAM)",
+    "url": "gam-academy.html",
+    "desc": "Publisher operations, line-item priorities, forecasting, yield and reporting. Advanced · 8 lessons GAM publisher",
     "group": "Academy",
-    "status": "planned"
+    "status": "live"
   },
   {
-    "title": "SQL & APIs",
-    "url": null,
-    "desc": "Data queries and programmatic platform integrations.",
+    "title": "SQL for Programmatic",
+    "url": "sql-academy.html",
+    "desc": "Weighted metrics, joins, CTEs, window functions and synthetic query labs. Technical · 8 lessons",
     "group": "Academy",
-    "status": "planned"
+    "status": "live"
   },
   {
-    "title": "Assessments",
-    "url": "programmatic-academy.html#assessment",
-    "desc": "Test your knowledge through interactive assessments.",
+    "title": "Programmatic APIs",
+    "url": "api-academy.html",
+    "desc": "Authorized reporting, OAuth, paginated API simulations and data QA. Technical · 8 lessons API REST GraphQL OAuth",
+    "group": "Academy",
+    "status": "live"
+  },
+  {
+    "title": "Assessment Center",
+    "url": "assessment-center.html",
+    "desc": "52 original questions, answer explanations, interview practice and attempt history. Practice assessments interview quiz",
     "group": "Academy",
     "status": "live"
   },
   {
     "title": "Simulations",
     "url": "programmatic-academy.html#simulations",
-    "desc": "Practice with interactive labs.",
+    "desc": "Practice with existing interactive labs. Practice",
     "group": "Academy",
     "status": "live"
   },
   {
     "title": "Case exercises",
     "url": "programmatic-academy.html#cases",
-    "desc": "Apply what you learn to campaign scenarios.",
+    "desc": "Apply what you learn to campaign scenarios. Practice",
     "group": "Academy",
     "status": "live"
   },
   {
     "title": "Glossary",
     "url": "programmatic-academy.html#glossary",
-    "desc": "Review essential industry terms.",
+    "desc": "Review essential industry terms. Reference",
     "group": "Academy",
     "status": "live"
   }
