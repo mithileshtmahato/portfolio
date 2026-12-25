@@ -28,6 +28,13 @@ window.HUB_CATALOG = [
     "status": "live"
   },
   {
+    "title": "CampaignOS",
+    "url": "campaignos.html",
+    "desc": "Programmatic Campaign Management Workspace: media plans, delivery pacing, launch QA, optimization, issues and escalation, publisher reporting, Excel pivots",
+    "group": "Campaign Management",
+    "status": "live"
+  },
+  {
     "title": "Project archive",
     "url": "projects.html",
     "desc": "Existing project descriptions and dashboards",

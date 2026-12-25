@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101a23"><meta name="description" content="CampaignOS: a local programmatic campaign management workspace for planning, monitoring, launch QA, and reporting."><title>CampaignOS | Mithilesh Mahato</title><link rel="stylesheet" href="campaignos.css"><script defer src="campaignos-xlsx.min.js"></script><script defer src="campaignos-engine.js"></script><script defer src="campaignos.js"></script></head>
+<body><a href="#main" class="skip">Skip to workspace</a><div class="shell">
+<aside class="sidebar" id="sidebar">
+ <a class="brand" href="campaignos.html"><span class="brandmark"><span></span><span></span><span></span></span><span><strong>CampaignOS</strong><small>Operations workspace</small></span></a>
+ <div class="workspace-badge"><span class="dot"></span><div><strong id="workspace-mode">Local workspace</strong><small>Stored on this browser</small></div></div>
+ <nav id="nav" aria-label="Workspace navigation">
+ <p>Workspace</p>
+ <button data-page="overview" class="navbtn active"><span class="navicon">◫</span> Overview</button>
+ <button data-page="campaigns" class="navbtn"><span class="navicon">▤</span> Campaigns <span id="nav-units" class="navcount"></span></button>
+ <button data-page="delivery" class="navbtn"><span class="navicon">⌁</span> Delivery &amp; pacing</button>
+ <button data-page="qa" class="navbtn"><span class="navicon">✓</span> Launch QA</button>
+ <button data-page="optimization" class="navbtn"><span class="navicon">↗</span> Optimization</button>
+ <button data-page="issues" class="navbtn"><span class="navicon">⚑</span> Issues &amp; escalations <span id="nav-issues" class="navcount"></span></button>
+ <p>Data &amp; reporting</p>
+ <button data-page="import" class="navbtn"><span class="navicon">⇧</span> Data import</button>
+ <button data-page="reports" class="navbtn"><span class="navicon">▥</span> Reports &amp; pivots</button>
+ <button data-page="settings" class="navbtn"><span class="navicon">⚙</span> Workspace settings</button>
+ </nav>
+ <div class="sidebar-bottom"><a href="adtech-lab.html">← AdTech Lab</a><a href="academy-hub.html">Programmatic Academy ↗</a><small>Mithilesh Kumar Mahato</small></div>
+</aside>
+<div class="main-wrap">
+<header class="topbar"><div class="top-left"><button class="btn icon mobile-menu" id="menu" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle menu">☰</button><span class="top-title">Campaign management</span><span class="crumb">/ <span id="crumb">Overview</span></span></div><div class="top-actions"><span class="saved" id="saved-state" role="status">Local storage</span><button class="btn" id="top-import">Import</button><button class="btn primary" id="top-new">+ New unit</button></div></header>
+<main id="main">
+ <div class="page-head"><div><h1 id="page-title">Campaign overview</h1><p id="page-desc"></p></div><div class="page-actions" id="page-actions"></div></div>
+ <div class="disclaimer"><span class="notice-dot"></span><span id="notice-text">Synthetic demonstration. CampaignOS does not connect to or change live ad platforms. Use only approved or synthetic data; never commit workbooks or client data to GitHub.</span></div>
+ <section id="filters" class="filters" aria-label="Scope filters">
+ <label>Report as of<input id="asof" type="date"></label>
+ <label>Advertiser<select id="filter-adv"></select></label>
+ <label>Platform<select id="filter-platform"></select></label>
+ <label>Campaign<select id="filter-campaign"></select></label>
+ <label>Publisher<select id="filter-pub"></select></label>
+ <label>Pacing status<select id="filter-status"></select></label>
+ <label class="search-field">Search<input id="filter-search" type="search" placeholder="Name, ID, owner, market"></label>
+ <button class="btn ghost" id="clear-filters">Clear</button>
+ </section>
+ <div id="content" aria-live="polite"></div>
+ <footer>CampaignOS · Local reporting and workflow controls · INR only · Unique reach not summed across units.</footer>
+</main></div></div>
+<div class="backdrop" id="mobile-backdrop" hidden></div>
+<dialog id="modal" aria-labelledby="modal-title"><form method="dialog" id="modal-shell"><header class="modal-header"><div><h2 id="modal-title"></h2><p id="modal-caption"></p></div><button class="btn icon" id="modal-close" value="cancel" aria-label="Close" type="button">×</button></header><div class="modal-body" id="modal-body"></div><div class="modal-footer" id="modal-footer"></div></form></dialog>
+<div id="toast" class="toast" role="status" hidden></div><noscript><p class="noscript">CampaignOS needs JavaScript. Enable scripts to run this local workspace.</p></noscript>
+</body></html>
