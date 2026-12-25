@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#151f2e"><meta name="description" content="ReportFusion: reconcile DSP, ad server and publisher reporting with a canonical unit registry and source-owned metrics."><title>ReportFusion | Universal Reporting Studio</title><link rel="stylesheet" href="reportfusion.css"><script defer src="reportfusion-xlsx.min.js"></script><script defer src="reportfusion-engine.js"></script><script defer src="reportfusion.js"></script></head>
+<body><a class="skip" href="#main">Skip to dashboard</a><div class="shell"><aside class="sidebar" id="sidebar">
+<a class="brand" href="reportfusion.html"><span class="brandmark"><span></span><span></span><span></span><span></span></span><span><strong>ReportFusion</strong><small>Unified reporting studio</small></span></a>
+<div class="workspace-badge"><span class="dot"></span><div><strong id="workspace-mode">Local reporting</strong><small>Source-owned metrics</small></div></div>
+<nav id="nav" aria-label="Reporting workspace">
+<p>Intelligence</p>
+<button class="navbtn active" data-page="overview"><span class="navicon">◫</span> Intelligence overview</button>
+<button class="navbtn" data-page="reconcile"><span class="navicon">⇄</span> Source reconciliation</button>
+<button class="navbtn" data-page="quality"><span class="navicon">✓</span> Data quality <span class="navcount" id="nav-quality"></span></button>
+<button class="navbtn" data-page="reports"><span class="navicon">▥</span> Reports &amp; pivots</button>
+<p>Data pipeline</p><button class="navbtn" data-page="sources"><span class="navicon">▤</span> Source profiles</button>
+<button class="navbtn" data-page="units"><span class="navicon">▦</span> Canonical registry</button>
+<button class="navbtn" data-page="mapping"><span class="navicon">⇆</span> ID mapping</button>
+<button class="navbtn" data-page="import"><span class="navicon">⇧</span> Import data</button>
+<button class="navbtn" data-page="settings"><span class="navicon">⚙</span> Settings &amp; backup</button>
+</nav><div class="sidebar-bottom"><a href="adtech-lab.html">← AdTech Lab</a><a href="campaignos.html">CampaignOS ↗</a><small>Mithilesh Kumar Mahato</small></div></aside>
+<div class="main-wrap"><header class="topbar"><div class="top-left"><button class="btn icon mobile-menu" id="menu" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">☰</button><span class="top-title">Cross-platform intelligence</span><span class="crumb">/ <span id="crumb">Overview</span></span></div><div class="top-actions"><span class="saved" id="saved-state" role="status">Local storage</span><button class="btn" id="top-import">Import</button><button class="btn primary" id="top-export">Export report</button></div></header>
+<main id="main"><div class="page-head"><div><h1 id="page-title">Reporting intelligence</h1><p id="page-desc"></p></div><div class="page-actions" id="page-actions"></div></div><div class="disclaimer"><span class="notice-dot"></span><span id="notice-text">Synthetic data only · No live API connections.</span></div>
+<section class="filters" id="filters" aria-label="Analysis filters">
+<label>From<input type="date" id="date-start"></label><label>Through<input type="date" id="date-end"></label><label>Advertiser<select id="filter-adv"></select></label><label>Buying platform<select id="filter-platform"></select></label>
+<label>Publisher<select id="filter-publisher"></select></label><label>Format<select id="filter-format"></select></label><label>Campaign<select id="filter-campaign"></select></label><label>Market<select id="filter-market"></select></label><label class="search-field">Search units<input type="search" id="filter-search" placeholder="Canonical ID, campaign, publisher or advertiser"></label><button class="btn primary" id="apply-dates">Apply dates</button><button class="btn ghost" id="clear-filters">Clear filters</button></section>
+<div id="content" aria-live="polite"></div><footer>ReportFusion · Daily increments and exact-period totals · INR only · Reach never summed across units or days.</footer></main></div></div>
+<div class="backdrop" id="mobile-backdrop" hidden></div>
+<dialog id="modal" aria-labelledby="modal-title"><form method="dialog" id="modal-shell"><header class="modal-header"><div><h2 id="modal-title"></h2><p id="modal-caption"></p></div><button class="btn icon" id="modal-close" aria-label="Close dialog" type="button">×</button></header><div class="modal-body" id="modal-body"></div><div class="modal-footer" id="modal-footer"></div></form></dialog><div id="toast" class="toast" hidden role="status"></div><noscript><p class="noscript">Enable JavaScript to run this reporting workspace.</p></noscript></body></html>

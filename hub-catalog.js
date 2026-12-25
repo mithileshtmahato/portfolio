@@ -35,6 +35,13 @@ window.HUB_CATALOG = [
     "status": "live"
   },
   {
+    "title": "ReportFusion",
+    "url": "reportfusion.html",
+    "desc": "Universal Reporting Studio, cross-platform programmatic intelligence, source ownership, DSP CM360 TTD publisher reconciliation, ID mapping, QA, Excel pivots",
+    "group": "Reporting Intelligence",
+    "status": "live"
+  },
+  {
     "title": "Project archive",
     "url": "projects.html",
     "desc": "Existing project descriptions and dashboards",
