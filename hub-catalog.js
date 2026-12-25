@@ -42,6 +42,13 @@ window.HUB_CATALOG = [
     "status": "live"
   },
   {
+    "title": "StreamIQ",
+    "url": "streamiq.html",
+    "desc": "Advanced OTT and CTV Intelligence Platform: PG deal pacing, publisher and device delivery, reach, frequency, quartiles, DCM discrepancy, recovery scenarios and export pivots",
+    "group": "OTT & CTV Intelligence",
+    "status": "live"
+  },
+  {
     "title": "Project archive",
     "url": "projects.html",
     "desc": "Existing project descriptions and dashboards",
