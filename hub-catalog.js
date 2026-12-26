@@ -8,7 +8,7 @@ window.HUB_CATALOG = [
   },
   {
     "title": "Portfolio",
-    "url": "portfolio.html",
+    "url": "index.html#about",
     "desc": "One-page professional profile: career journey, skills, education, certifications and contact.",
     "group": "Portfolio",
     "status": "live"
@@ -39,14 +39,14 @@ window.HUB_CATALOG = [
     "url": "reportfusion.html",
     "desc": "Universal Reporting Studio, cross-platform programmatic intelligence, source ownership, DSP CM360 TTD publisher reconciliation, ID mapping, QA, Excel pivots",
     "group": "Reporting Intelligence",
-    "status": "live"
+    "status": "optional"
   },
   {
     "title": "StreamIQ",
     "url": "streamiq.html",
     "desc": "Advanced OTT and CTV Intelligence Platform: PG deal pacing, publisher and device delivery, reach, frequency, quartiles, DCM discrepancy, recovery scenarios and export pivots",
     "group": "OTT & CTV Intelligence",
-    "status": "live"
+    "status": "optional"
   },
   {
     "title": "AudienceIQ",
@@ -60,19 +60,19 @@ window.HUB_CATALOG = [
     "url": "dealscope.html",
     "desc": "Advanced Programmatic Deal & Inventory Intelligence Platform: PG, preferred, PMP, open auction, deal health, recovery, inventory quality, SSP supply-path comparison, floor-price sensitivity and Excel reporting",
     "group": "Deal & Supply Intelligence",
-    "status": "live"
+    "status": "optional"
   },
   {
     "title": "AdTech Copilot",
     "url": "adtech-copilot.html",
-    "desc": "Programmatic troubleshooting playbooks, selected campaign context, escalation drafts and optional authenticated generative AI",
+    "desc": "Rule-based AdTech troubleshooting assistant: pacing, delivery, creative and tracking diagnostics, campaign context, escalation drafting and optional generative AI backend.",
     "group": "Campaign Intelligence",
     "status": "live"
   },
   {
     "title": "Programmatic War Room",
     "url": "warroom.html",
-    "desc": "Campaign operations command center, alerts, pacing, delivery forecast, publisher monitoring, Excel reporting, simulated feed and recovery",
+    "desc": "Campaign operations command center: alert triage, budget and impression pacing, forecasts, recovery, Excel reporting, synthetic live-style feed and campaign handoff to AdTech Copilot.",
     "group": "Campaign Management",
     "status": "live"
   },
@@ -172,14 +172,14 @@ window.HUB_CATALOG = [
     "url": "optimind.html",
     "desc": "Campaign delivery forecasts, health scoring and optimization recommendations.",
     "group": "Pacing & Reporting",
-    "status": "optional"
+    "status": "live"
   },
   {
     "title": "PulseBI",
     "url": "pulsebi.html",
     "desc": "Campaign analytics and pivot-style reporting.",
     "group": "Pacing & Reporting",
-    "status": "optional"
+    "status": "live"
   },
   {
     "title": "NameForge",
@@ -242,7 +242,7 @@ window.HUB_CATALOG = [
     "url": "adifyx.html",
     "desc": "Simulate campaign setup, media buying and DSP workflows.",
     "group": "Adifyx DSP",
-    "status": "optional"
+    "status": "live"
   },
   {
     "title": "Fundamentals",
