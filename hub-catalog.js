@@ -2,14 +2,14 @@ window.HUB_CATALOG = [
   {
     "title": "Home",
     "url": "index.html",
-    "desc": "AdTech Innovation Hub",
+    "desc": "Mithilesh Kumar Mahato, professional portfolio and AdTech Innovation Hub.",
     "group": "Home",
     "status": "live"
   },
   {
     "title": "Portfolio",
     "url": "portfolio.html",
-    "desc": "Professional overview and career information",
+    "desc": "One-page professional profile: career journey, skills, education, certifications and contact.",
     "group": "Portfolio",
     "status": "live"
   },
@@ -56,10 +56,31 @@ window.HUB_CATALOG = [
     "status": "live"
   },
   {
-    "title": "Project archive",
+    "title": "DealScope",
+    "url": "dealscope.html",
+    "desc": "Advanced Programmatic Deal & Inventory Intelligence Platform: PG, preferred, PMP, open auction, deal health, recovery, inventory quality, SSP supply-path comparison, floor-price sensitivity and Excel reporting",
+    "group": "Deal & Supply Intelligence",
+    "status": "live"
+  },
+  {
+    "title": "AdTech Copilot",
+    "url": "adtech-copilot.html",
+    "desc": "Programmatic troubleshooting playbooks, selected campaign context, escalation drafts and optional authenticated generative AI",
+    "group": "Campaign Intelligence",
+    "status": "live"
+  },
+  {
+    "title": "Programmatic War Room",
+    "url": "warroom.html",
+    "desc": "Campaign operations command center, alerts, pacing, delivery forecast, publisher monitoring, Excel reporting, simulated feed and recovery",
+    "group": "Campaign Management",
+    "status": "live"
+  },
+  {
+    "title": "Projects",
     "url": "projects.html",
-    "desc": "Existing project descriptions and dashboards",
-    "group": "Portfolio",
+    "desc": "Portfolio project archive, case descriptions and programmatic dashboards.",
+    "group": "Projects",
     "status": "live"
   },
   {
