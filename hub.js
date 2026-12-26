@@ -13,6 +13,21 @@
   const links=[['Home','index.html'],['Portfolio','index.html#about'],['Projects','projects.html'],['AdTech Lab','adtech-lab.html'],['Academy','academy-hub.html'],['KPI Lab','kpi-lab.html']];
   const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!=null)n.textContent=value;return n};
   let closeMenu=()=>{};
+  const themedHub=document.body.classList.contains('hub-page')&&!custom;
+  const themeKey='mithilesh.portfolio.theme.v1';
+  let themeToggle=null;
+  function applyHubTheme(value,save=false){
+    const light=value==='light';
+    document.documentElement.setAttribute('data-pf-theme',light?'light':'dark');
+    if(themeToggle){
+      themeToggle.setAttribute('aria-checked',String(light));
+      themeToggle.setAttribute('title',light?'Switch to dark mode':'Switch to light mode');
+      themeToggle.setAttribute('aria-label','Light mode');
+    }
+    const meta=document.querySelector('meta[name="theme-color"]');
+    if(meta)meta.setAttribute('content',light?'#f8f7f3':'#101419');
+    if(save){try{localStorage.setItem(themeKey,light?'light':'dark')}catch(_){}}
+  }
   const searchTriggers=[...document.querySelectorAll('[data-search-open]')];
   if(!custom){
     const staticBar=document.querySelector('[data-hub-static]'),oldMain=document.getElementById('mainNav'),bar=el('div','hub-bar'+(staticBar?' hub-sticky':oldMain?' hub-legacy':''));bar.setAttribute('role','banner');
@@ -22,7 +37,19 @@
     const search=el('button','hub-search');search.type='button';search.setAttribute('aria-label','Search the website');search.setAttribute('aria-haspopup','dialog');const icon=el('span','hub-search-icon');icon.setAttribute('aria-hidden','true');search.append(icon,el('span',null,'Search'),el('span','hub-key',/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ K':'Ctrl K'));
     const menu=el('button','hub-menu','Menu');menu.type='button';menu.setAttribute('aria-controls',nav.id);menu.setAttribute('aria-expanded','false');
     closeMenu=()=>{nav.classList.remove('hub-open');menu.setAttribute('aria-expanded','false')};menu.addEventListener('click',()=>{const open=nav.classList.toggle('hub-open');menu.setAttribute('aria-expanded',String(open))});nav.addEventListener('click',closeMenu);
-    inner.append(brand,nav,search,menu);bar.append(inner);
+    inner.append(brand,nav,search);
+    if(themedHub){
+      themeToggle=el('button','hub-theme-switch');
+      themeToggle.type='button';themeToggle.setAttribute('role','switch');
+      const track=el('span','hub-theme-track');track.setAttribute('aria-hidden','true');
+      track.append(el('span','hub-theme-sun','☀'),el('span','hub-theme-moon','☾'),el('span','hub-theme-thumb'));
+      themeToggle.append(track);inner.append(themeToggle);
+      let saved='dark';try{saved=localStorage.getItem(themeKey)==='light'?'light':'dark'}catch(_){saved=document.documentElement.getAttribute('data-pf-theme')||'dark'}
+      applyHubTheme(saved);
+      themeToggle.addEventListener('click',()=>applyHubTheme(document.documentElement.getAttribute('data-pf-theme')==='light'?'dark':'light',true));
+      window.addEventListener('storage',e=>{if(e.key===themeKey||e.key===null)applyHubTheme(e.newValue==='light'?'light':'dark')});
+    }
+    inner.append(menu);bar.append(inner);
     if(staticBar)staticBar.replaceWith(bar);else document.body.prepend(bar);
     if(oldMain)oldMain.hidden=true;
     const redundant=['bidarena.html','mediaforge.html','nameforge.html','reconcilex.html','vast-inspector.html'].includes(relative)?document.querySelector('body > header'):relative==='dashboard.html'?document.querySelector('.sitebar'):relative==='optimind.html'?document.querySelector('.header nav'):null;

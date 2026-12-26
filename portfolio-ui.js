@@ -2,6 +2,23 @@
   'use strict';
   const page=document.querySelector('.portfolio-page');
   if(!page)return;
+  const root=document.documentElement,themeKey='mithilesh.portfolio.theme.v1',themeButton=document.getElementById('portfolio-theme-switch');
+  const themeMeta=document.querySelector('meta[name="theme-color"]');
+  function setTheme(value,persist=false){
+    const light=value==='light';
+    root.setAttribute('data-pf-theme',light?'light':'dark');
+    if(themeButton){
+      themeButton.setAttribute('aria-checked',String(light));
+      themeButton.setAttribute('title',light?'Switch to dark mode':'Switch to light mode');
+      themeButton.hidden=false;
+    }
+    if(themeMeta)themeMeta.setAttribute('content',light?'#f8f7f3':'#101419');
+    if(persist){try{localStorage.setItem(themeKey,light?'light':'dark')}catch(_){}}
+  }
+  setTheme(root.getAttribute('data-pf-theme'));
+  themeButton?.addEventListener('click',()=>setTheme(root.getAttribute('data-pf-theme')==='light'?'dark':'light',true));
+  addEventListener('storage',e=>{if(e.key===themeKey||e.key===null)setTheme(e.newValue==='light'?'light':'dark')});
+
   const menu=document.getElementById('portfolio-menu'),nav=document.getElementById('portfolio-nav'),links=[...document.querySelectorAll('[data-section-link]')],header=document.querySelector('.pf-header');
   function closeMenu(){nav.classList.remove('pf-nav-open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation')}
   menu.addEventListener('click',()=>{const on=nav.classList.toggle('pf-nav-open');menu.setAttribute('aria-expanded',String(on));menu.setAttribute('aria-label',on?'Close navigation':'Open navigation')});
@@ -9,6 +26,7 @@
   document.addEventListener('click',e=>{if(!header.contains(e.target))closeMenu()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){closeMenu();menu.focus()}});
   document.addEventListener('hub:search-open',closeMenu);
+  matchMedia('(min-width:1280px)').addEventListener?.('change',e=>{if(e.matches)closeMenu()});
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
   const progress=document.getElementById('reading-progress');

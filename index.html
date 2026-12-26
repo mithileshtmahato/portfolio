@@ -1,14 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-pf-theme="dark">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mithilesh Kumar Mahato | Programmatic Advertising &amp; Ad Operations</title>
 <meta name="description" content="Mithilesh Kumar Mahato — programmatic advertising, campaign operations, OTT, CTV, YouTube, DV360, The Trade Desk and CM360. Explore professional experience, skills and credentials.">
-<meta name="theme-color" content="#101115"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#101419"><script>
+/* Apply the saved homepage theme before CSS paints. Dark stays the default. */
+try { if (localStorage.getItem('mithilesh.portfolio.theme.v1') === 'light') {
+  document.documentElement.setAttribute('data-pf-theme','light');
+  document.querySelector('meta[name="theme-color"]').setAttribute('content','#f8f7f3');
+} } catch (_) {}
+</script><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="hub.css"><link rel="stylesheet" href="portfolio-ui.css">
-<noscript><style>.pf-search,.pf-menu{display:none!important}@media(max-width:1090px){.pf-nav-inner{flex-wrap:wrap}.pf-nav{display:flex;position:static;flex:1 0 100%;flex-wrap:wrap;padding:6px 0;box-shadow:none;max-height:none}.pf-nav-profile,.pf-nav-tools{flex-direction:row;flex-wrap:wrap}}</style></noscript>
+<noscript><style>.pf-search,.pf-menu,.pf-theme-switch{display:none!important}@media(max-width:1279px){.pf-nav-inner{flex-wrap:wrap}.pf-nav{display:flex;position:static;flex:1 0 100%;flex-wrap:wrap;padding:6px 0;box-shadow:none;max-height:none}.pf-nav-profile,.pf-nav-tools{flex-direction:row;flex-wrap:wrap}}</style></noscript>
 <script defer src="hub-catalog.js"></script><script defer src="hub.js"></script><script defer src="portfolio-ui.js"></script>
 </head>
 <body class="portfolio-page">
@@ -33,6 +39,7 @@
       <a href="#contact" class="pf-nav-contact" data-section-link>Contact <span aria-hidden="true">↗</span></a>
     </nav>
     <button class="pf-search hub-search-trigger" data-search-open type="button" aria-label="Search portfolio, tools and academy" aria-haspopup="dialog"><span class="hub-search-icon" aria-hidden="true"></span><span class="pf-search-label">Search</span><kbd>Ctrl K</kbd></button>
+    <button class="pf-theme-switch" id="portfolio-theme-switch" role="switch" aria-label="Light mode" aria-checked="false" type="button" title="Switch to light mode" hidden><span class="pf-theme-track" aria-hidden="true"><span class="pf-theme-sun">☀</span><span class="pf-theme-moon">☾</span><span class="pf-theme-thumb"></span></span></button>
     <button class="pf-menu" id="portfolio-menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="portfolio-nav"><span></span><span></span></button>
   </div>
   <div class="pf-progress" aria-hidden="true"><span id="reading-progress"></span></div>
@@ -42,7 +49,7 @@
   <div class="pf-wrap pf-hero-grid">
     <div class="pf-hero-content">
       <div class="pf-eyebrow pf-enter"><span class="pf-gold-dot" aria-hidden="true"></span> Programmatic Executive <span class="pf-eyebrow-divider"></span> WPP Media / Mindshare</div>
-      <h1 class="pf-enter pf-enter-2" id="hero-heading">Mithilesh<br><em>Mahato.</em></h1>
+      <h1 class="pf-enter pf-enter-2" id="hero-heading">Mithilesh<br><em>Mahato</em><span class="pf-name-dot" aria-hidden="true">.</span></h1>
       <p class="pf-hero-role pf-enter pf-enter-3">Programmatic Advertising &amp;<br class="pf-role-break"> Ad Operations Professional</p>
       <p class="pf-hero-desc pf-enter pf-enter-4">I manage campaigns across OTT, CTV, YouTube and digital audio, translating delivery data into meaningful pacing, measurement and optimization insights.</p>
       <div class="pf-action-row pf-enter pf-enter-5">
@@ -60,7 +67,7 @@
           <div class="pf-portrait-caption"><div><strong>Mithilesh Kumar Mahato</strong><span>Programmatic &amp; Ad Operations</span></div><span class="pf-portrait-monogram" aria-hidden="true">MM</span></div>
         </div>
       </div>
-      <span class="pf-portrait-bottom">Campaign execution <span>·</span> Data &amp; measurement</span>
+      <span class="pf-portrait-bottom">Mumbai, India</span>
     </div>
   </div>
   <div class="pf-wrap pf-metrics pf-enter pf-enter-5" aria-label="Career experience highlights">
