@@ -34,7 +34,7 @@
     const inner=el('div','hub-bar-inner'),brand=el('a','hub-brand');brand.href=url('index.html');brand.setAttribute('aria-label','Mithilesh Mahato — home');brand.append(el('span','hub-mark','MM'));const brandText=el('span',null,'Mithilesh Mahato');brandText.append(el('small',null,'AdTech Innovation Hub'));brand.append(brandText);
     const nav=el('div','hub-links');nav.setAttribute('role','navigation');nav.setAttribute('aria-label','Innovation Hub');nav.id='hub-global-links';
     for(const [title,path] of links){const a=el('a','hub-link'+(title===section?' hub-current':''),title);a.href=url(path);if(title===section)a.setAttribute('aria-current',relative===path?'page':'location');nav.append(a)}
-    const search=el('button','hub-search');search.type='button';search.setAttribute('aria-label','Search the website');search.setAttribute('aria-haspopup','dialog');const icon=el('span','hub-search-icon');icon.setAttribute('aria-hidden','true');search.append(icon,el('span',null,'Search'),el('span','hub-key',/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ K':'Ctrl K'));
+    const search=el('button','hub-search');search.type='button';search.setAttribute('aria-label','Search the website');search.setAttribute('aria-haspopup','dialog');const icon=el('span','hub-search-icon');icon.setAttribute('aria-hidden','true');search.append(icon,el('span',null,'Search'));
     const menu=el('button','hub-menu','Menu');menu.type='button';menu.setAttribute('aria-controls',nav.id);menu.setAttribute('aria-expanded','false');
     closeMenu=()=>{nav.classList.remove('hub-open');menu.setAttribute('aria-expanded','false')};menu.addEventListener('click',()=>{const open=nav.classList.toggle('hub-open');menu.setAttribute('aria-expanded',String(open))});nav.addEventListener('click',closeMenu);
     inner.append(brand,nav,search);
@@ -61,14 +61,14 @@
   const aliases={'portfolio.html':'index.html#about','about.html':'index.html#about','experience.html':'index.html#experience','skills.html':'index.html#skills','certifications.html':'index.html#certifications','contact.html':'index.html#contact'};
   const profileTitles={
     'Home':'Professional portfolio, programmatic advertising, OTT, CTV, YouTube, Mithilesh Kumar Mahato',
-    'About':'Professional background, Mechanical Engineering, programmatic campaign operations',
-    'Experience':'WPP Media Mindshare, Upwork, Accenture, Tech Mahindra, Concentrix, career timeline',
-    'Skills':'DV360 TTD The Trade Desk CM360 SA360 Excel GA4 GTM SQL platforms reach frequency',
+    'About':'Professional background, Mechanical Engineering, programmatic campaign operations, website designer, front-end development, responsive UI design',
+    'Experience':'WPP Media Mindshare, monthly OTT and YouTube campaigns, Upwork, JLKM 2024 Jharkhand Legislative Assembly election, Accenture, Tech Mahindra, Concentrix, career timeline',
+    'Skills':'DV360 TTD The Trade Desk CM360 SA360 Amazon Ads video audio Excel GA4 GTM SQL platforms reach frequency UI design frontend responsive website design',
     'Certifications':'Google Skillshop DV360 CM360 SA360 Amazon Ads Spotify The Trade Desk LinkedIn Learning Udemy',
     'Contact':'Email LinkedIn professional opportunities',
   };
   const records=catalog.filter(x=>x&&typeof x.title==='string'&&typeof x.url==='string').map(x=>({...x,target:aliases[x.url]||x.url,desc:profileTitles[x.title]||x.desc||'',category:x.url==='projects.html'?'Tools':x.group==='Academy'?'Academy':['Home','Portfolio'].includes(x.group)?'Portfolio':'Tools'}));
-  if(!records.some(x=>x.title==='Education'))records.push({title:'Education',url:'index.html#education',target:'index.html#education',desc:'Bachelor of Technology, Mechanical Engineering, Technocrats Institute of Technology & Science, Bhopal',group:'Portfolio',category:'Portfolio',status:'live'});
+  if(!records.some(x=>x.title==='Education'))records.push({title:'Education',url:'index.html#education',target:'index.html#education',desc:'Bachelor of Technology, Mechanical Engineering, Technocrats Institute of Technology & Science, Bhopal, First Class with Distinction',group:'Portfolio',category:'Portfolio',status:'live'});
   const dialog=el('dialog','hub-dialog hub-command');dialog.setAttribute('aria-label','Search the portfolio and AdTech tools');
   const head=el('div','hub-command-head');head.append(el('strong',null,'Search the website'));const close=el('button','hub-command-close','Esc');close.type='button';close.setAttribute('aria-label','Close search');head.append(close);
   const field=el('div','hub-command-field'),mag=el('span','hub-search-icon');mag.setAttribute('aria-hidden','true');

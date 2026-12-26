@@ -345,3 +345,64 @@ html[data-pf-theme="light"] .portfolio-page .pf-hero{background:radial-gradient(
 @media(max-width:520px){.pf-wrap{padding-inline:20px}.pf-nav-inner{padding:10px 13px;gap:7px;min-height:65px}.pf-brand-mark{width:34px;height:36px}.pf-brand-name{font-size:12px}.pf-brand-name small{font-size:9px}.pf-search{width:38px;height:38px;min-height:38px}.pf-search kbd,.pf-search-label{display:none}.pf-menu{height:38px;flex-basis:38px}.pf-theme-switch{height:38px}.pf-hero-grid{gap:29px}.pf-hero h1{font-size:clamp(54px,15vw,74px)}.pf-eyebrow{font-size:10px;gap:6px;margin-bottom:19px;padding:6px 9px;border-radius:10px}.pf-hero-role{font-size:19px;margin-top:20px!important}.pf-hero-desc{font-size:14px}.pf-action-row{margin-top:23px}.pf-button{min-height:44px;padding:10px 13px;gap:8px}.pf-portrait-stage{max-width:340px}.pf-cert-grid,.pf-skill-grid,.pf-focus-grid{grid-template-columns:1fr}.pf-skill-card{min-height:0}.pf-cert{min-height:96px;padding:17px}.pf-section-heading h2{font-size:36px}.pf-contact-links a{padding:17px}.pf-contact-links strong{font-size:13px}}
 @media(max-width:390px){.pf-nav-inner{gap:6px;padding-inline:10px}.pf-brand{gap:6px}.pf-brand-mark{width:30px;height:32px}.pf-brand-name small{display:none}.pf-brand-name{font-size:11px}.pf-search{width:35px;height:36px}.pf-menu{flex-basis:35px;height:36px}.pf-theme-switch{height:36px}.pf-metrics{grid-template-columns:1fr}.pf-metrics>div,.pf-metrics>div+div{display:flex;align-items:center;gap:15px;padding:12px 16px}.pf-metrics strong{min-width:72px;font-size:34px}.pf-metrics small{margin:0;font-size:12px}.pf-hero h1{font-size:54px}}
 @media(prefers-reduced-motion:reduce){.pf-theme-thumb{transition:none!important}}
+
+/* Compact desktop navigation. Keep every destination visible at normal zoom.
+   Tablets / narrow laptop windows use two rows; only phones get the menu button. */
+html:has(.portfolio-page){scroll-padding-top:var(--pf-header-offset,95px)}
+.portfolio-page .pf-search{gap:7px;padding:8px 10px;min-height:38px;white-space:nowrap}
+.portfolio-page .pf-search kbd{display:none!important}
+@media(min-width:768px){
+  .portfolio-page .pf-menu{display:none!important}
+  html[data-pf-theme] .portfolio-page .pf-nav,html[data-pf-theme] .portfolio-page .pf-nav.pf-nav-open{
+    display:flex;justify-content:center;align-items:center;flex-direction:row;position:static;
+    inset:auto;max-height:none;overflow:visible;padding:0;background:transparent;border:0;box-shadow:none
+  }
+  .portfolio-page .pf-nav-profile,.portfolio-page .pf-nav-tools{display:flex;flex-direction:row;align-items:center;gap:9px}
+  .portfolio-page .pf-nav-tools{border-top:0;border-left:1px solid var(--pf-border);padding:0 0 0 9px}
+  .portfolio-page .pf-nav-link{font-size:12px;padding:9px 2px;background:transparent}
+  .portfolio-page .pf-nav-link::after{display:block}
+  .portfolio-page .pf-nav-contact{font-size:12px;margin:0;padding:8px 11px;white-space:nowrap}
+  .portfolio-page .pf-search{margin-left:0}
+  .portfolio-page .pf-search-label{display:inline}
+}
+/* Single row on desktop, including common 1100–1279 CSS-pixel laptop viewports. */
+@media(min-width:1100px){
+  .portfolio-page .pf-nav-inner{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;min-height:72px;padding:10px 19px;gap:10px}
+  .portfolio-page .pf-nav{flex:1 1 auto;min-width:0;gap:9px;flex-wrap:wrap}
+  .portfolio-page .pf-nav-profile,.portfolio-page .pf-nav-tools{flex:0 0 auto;flex-wrap:nowrap}
+  .portfolio-page .pf-brand{flex:0 0 auto;gap:8px}
+  .portfolio-page .pf-brand-mark{width:36px;height:38px;font-size:28px}
+  .portfolio-page .pf-brand-name{font-size:13px}
+  .portfolio-page .pf-brand-name small{font-size:9px}
+  .portfolio-page .pf-search{flex:0 0 auto}
+  .portfolio-page .pf-theme-switch{flex:0 0 56px}
+}
+@media(min-width:1400px){
+  .portfolio-page .pf-nav-inner{padding-inline:28px;gap:15px}
+  .portfolio-page .pf-nav,.portfolio-page .pf-nav-profile,.portfolio-page .pf-nav-tools{gap:15px}
+  .portfolio-page .pf-nav-tools{padding-left:15px}
+  .portfolio-page .pf-brand-mark{width:42px;height:42px;font-size:31px}
+  .portfolio-page .pf-brand-name{font-size:14px}
+}
+/* Keep links directly visible on compact desktop windows and tablets. */
+@media(min-width:768px) and (max-width:1099px){
+  html:has(.portfolio-page){scroll-padding-top:var(--pf-header-offset,145px)}
+  .portfolio-page .pf-nav-inner{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px 10px;padding:10px 22px 9px;min-height:0}
+  .portfolio-page .pf-brand{grid-row:1;grid-column:1;justify-self:start}
+  .portfolio-page .pf-search{grid-row:1;grid-column:2}
+  .portfolio-page .pf-theme-switch{grid-row:1;grid-column:3}
+  html[data-pf-theme] .portfolio-page .pf-nav,html[data-pf-theme] .portfolio-page .pf-nav.pf-nav-open{grid-row:2;grid-column:1/-1;justify-content:center;flex-wrap:wrap;gap:8px 10px;padding-top:6px;border-top:1px solid var(--pf-border);width:100%}
+  .portfolio-page .pf-nav-link{padding:7px 2px}
+  .portfolio-page .pf-nav-profile,.portfolio-page .pf-nav-tools{flex-wrap:wrap;gap:9px}
+}
+@media(max-width:767px){
+  .portfolio-page .pf-search{margin-left:auto}
+}
+@media(max-width:520px){
+  .portfolio-page .pf-search{padding:7px;gap:0}
+  .portfolio-page .pf-search-label{display:none}
+}
+@media(max-width:390px){.portfolio-page .pf-search{min-height:36px}}
+/* Monthly counts are explicit; make the extended captions readable in both modes. */
+.pf-metrics small{max-width:24ch}
+.pf-education small{display:block;margin-top:4px;font-weight:600;line-height:1.5;color:var(--pf-muted)}

@@ -250,3 +250,24 @@ html[data-pf-theme="light"] .hub-page .hub-command .hub-command-foot{background:
 html[data-pf-theme="light"] .hub-page .hub-command kbd{color:#4f4840;border-color:#c7b9a3}
 html[data-pf-theme="light"] .hub-page .hub-command .hub-search-results{scrollbar-color:#b6ab99 transparent}
 html[data-pf-theme="light"] .hub-page .hub-command a:focus-visible,html[data-pf-theme="light"] .hub-page .hub-command button:focus-visible{outline-color:#8d6628}
+
+/* Compact search and visible navigation for the shared landing-page hubs.
+   Fixed-header legacy dashboards keep their original breakpoint and scrolling. */
+.hub-bar .hub-key{display:none!important}
+.hub-page .hub-bar .hub-search{padding:8px 10px;gap:7px;min-height:38px}
+@media(min-width:768px){
+  .hub-page .hub-bar .hub-menu{display:none!important}
+  .hub-page .hub-links,.hub-page .hub-links.hub-open{display:flex;flex-direction:row;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px;order:0;padding:0;flex:0 1 auto}
+  .hub-page .hub-bar .hub-link{padding:9px 10px;font-size:12px}
+}
+@media(min-width:1000px){
+  .hub-page .hub-bar-inner{display:flex;flex-wrap:nowrap;gap:10px;padding:10px 20px}
+}
+@media(min-width:768px) and (max-width:999px){
+  .hub-page .hub-bar-inner{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px 10px;padding:10px 20px 8px}
+  .hub-page .hub-brand{grid-row:1;grid-column:1;justify-self:start}
+  .hub-page .hub-bar .hub-search{grid-row:1;grid-column:2}
+  .hub-page .hub-bar .hub-theme-switch{grid-row:1;grid-column:3}
+  .hub-page .hub-links,.hub-page .hub-links.hub-open{grid-column:1/-1;grid-row:2;border-top:1px solid var(--line);padding-top:7px}
+}
+@media(max-width:650px){.hub-page .hub-bar .hub-search{padding:8px}}

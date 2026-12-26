@@ -26,16 +26,18 @@
   document.addEventListener('click',e=>{if(!header.contains(e.target))closeMenu()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){closeMenu();menu.focus()}});
   document.addEventListener('hub:search-open',closeMenu);
-  matchMedia('(min-width:1280px)').addEventListener?.('change',e=>{if(e.matches)closeMenu()});
+  matchMedia('(min-width:768px)').addEventListener?.('change',e=>{if(e.matches)closeMenu()});
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
   const progress=document.getElementById('reading-progress');
-  let pending=false;
+  let pending=false,lastHeaderHeight=0;
   function update(){
     pending=false;
     let root=document.documentElement,top=window.scrollY,max=root.scrollHeight-window.innerHeight;
     progress.style.width=(max>0?Math.min(100,Math.max(0,top/max*100)):0)+'%';
-    const position=header.getBoundingClientRect().height+Math.min(140,innerHeight*.18);
+    const headerHeight=Math.ceil(header.getBoundingClientRect().height);
+    if(headerHeight!==lastHeaderHeight){root.style.setProperty('--pf-header-offset',(headerHeight+12)+'px');lastHeaderHeight=headerHeight}
+    const position=headerHeight+Math.min(140,innerHeight*.18);
     let active=sections[0];for(const s of sections)if(s.getBoundingClientRect().top<=position)active=s;
     if(max>10&&top>=max-6)active=sections.at(-1);
     links.forEach(a=>{let yes=a.getAttribute('href')==='#'+active.id;a.classList.toggle('is-active',yes);if(yes)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
