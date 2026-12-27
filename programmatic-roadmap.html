@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-pf-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Programmatic Roadmap | Programmatic Academy</title>
+<meta name="description" content="A self-paced programmatic advertising roadmap: ecosystem, media planning, AdOps, DV360, TTD, Amazon DSP, OTT/CTV, optimization, reporting, SQL, APIs, governance and capstone.">
+<meta name="theme-color" content="#101419">
+<script>try{if(localStorage.getItem('mithilesh.portfolio.theme.v1')==='light'){document.documentElement.setAttribute('data-pf-theme','light');document.querySelector('meta[name="theme-color"]').setAttribute('content','#f8f7f3')}}catch(_){}</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="hub.css?v=roadmap1"><link rel="stylesheet" href="roadmap.css">
+<script defer src="hub-catalog.js?v=roadmap1"></script><script defer src="hub.js?v=roadmap1"></script>
+<script defer src="roadmap-data.js"></script><script defer src="roadmap.js"></script>
+</head>
+<body class="hub-page roadmap-page">
+<a class="rm-skip" href="#roadmap-main">Skip to roadmap</a>
+<header class="hub-bar hub-sticky" data-hub-static><div class="hub-bar-inner">
+<a class="hub-brand" href="index.html"><span class="hub-mark">MM</span><span>Mithilesh Mahato<small>AdTech Innovation Hub</small></span></a>
+<nav class="hub-links" aria-label="Primary"><a class="hub-link" href="index.html">Home</a><a class="hub-link" href="adtech-lab.html">AdTech Lab</a><a class="hub-link hub-current" href="academy-hub.html">Academy</a></nav>
+</div></header>
+<main id="roadmap-main" class="hub-main rm-main">
+  <section class="rm-hero" aria-labelledby="roadmap-title">
+    <div class="rm-breadcrumb"><a href="academy-hub.html">Programmatic Academy</a><span aria-hidden="true">/</span><span aria-current="page">Roadmap</span></div>
+    <div class="rm-intro">
+      <div><h1 id="roadmap-title">Programmatic<br><em>Roadmap.</em></h1><p class="rm-intro-copy">Build end-to-end programmatic expertise with a structured learning path, practical assignments and a final campaign capstone.</p></div>
+      <aside class="rm-progress-card" aria-label="Learning progress">
+        <div class="rm-progress-head"><div><span class="rm-label">Your progress</span><strong id="rm-percent">0%</strong></div><span id="rm-completion">0 of 40 modules</span></div>
+        <progress id="rm-progress" value="0" max="100" aria-label="Roadmap completion"></progress>
+        <div class="rm-progress-details"><span id="rm-completed-hours">0h completed</span><span id="rm-remaining">125h remaining</span></div>
+        <button type="button" id="rm-resume" class="rm-button rm-primary">Start learning <span aria-hidden="true">→</span></button>
+        <small id="rm-storage" role="status">Progress is stored on this browser.</small>
+      </aside>
+    </div>
+    <div class="rm-facts"><div><strong id="rm-stage-total">10</strong><span>Learning stages</span></div><div><strong id="rm-module-total">40</strong><span>Detailed modules</span></div><div><strong id="rm-hour-total">125h</strong><span>Estimated study time</span></div><div><strong id="rm-check-total">40</strong><span>Knowledge checks</span></div></div>
+  </section>
+  <section class="rm-schedule" aria-labelledby="rm-plan-title">
+    <div><h2 id="rm-plan-title">Build your study plan</h2><p>Choose a realistic weekly commitment. The estimate adjusts to your remaining modules.</p></div>
+    <div class="rm-hours"><label for="rm-weekly">Hours per week <strong id="rm-weekly-value">8h</strong></label><input id="rm-weekly" type="range" min="2" max="20" value="8" step="1"><div class="rm-range-labels"><span>2h</span><span>20h</span></div></div>
+    <div class="rm-weeks"><span>Estimated time remaining</span><strong id="rm-weeks">16 weeks</strong><small id="rm-plan-detail">Self-paced estimate, rounded up</small></div>
+    <div class="rm-actions"><button type="button" class="rm-button rm-secondary" id="rm-export">Export study plan ↓</button><button type="button" class="rm-button rm-quiet" id="rm-reset">Reset progress</button></div>
+  </section>
+  <div class="rm-layout">
+    <aside class="rm-sidebar" aria-label="Roadmap stage navigation">
+      <div class="rm-sidebar-head"><h2>Learning path</h2><span id="rm-stage-progress">0 of 10 stages complete</span></div>
+      <nav id="rm-stage-nav" aria-label="Jump to stage"></nav>
+      <label class="rm-mobile-jump" for="rm-jump">Jump to a stage<select id="rm-jump"><option value="">Choose a stage</option></select></label>
+      <div class="rm-note"><strong>How to use the path</strong><p>Study each concept, try the worked example, complete the assignment, then check your understanding. Mark a module done when you are comfortable applying it.</p></div>
+    </aside>
+    <section class="rm-curriculum" aria-labelledby="rm-curriculum-title">
+      <div class="rm-curriculum-head"><h2 id="rm-curriculum-title">Curriculum</h2><a href="assessment-center.html">Assessment Center ↗</a></div>
+      <div class="rm-filters">
+        <label class="rm-search-wrap"><span>Search lessons</span><input type="search" id="rm-search" placeholder="e.g. DV360, CPM, SQL, SDF" autocomplete="off"></label>
+        <label><span>Level</span><select id="rm-level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Technical</option><option>Capstone</option></select></label>
+        <label><span>Status</span><select id="rm-status"><option value="">All modules</option><option value="todo">Not completed</option><option value="done">Completed</option></select></label>
+      </div>
+      <div class="rm-list-controls"><span id="rm-match-count" role="status" aria-live="polite"></span><div><button type="button" id="rm-expand" class="rm-button rm-quiet">Expand visible</button><button type="button" id="rm-collapse" class="rm-button rm-quiet">Collapse all</button></div></div>
+      <p id="rm-empty" class="rm-empty" hidden>No matching modules. Try another search or clear your filters. <button type="button" id="rm-clear" class="rm-button rm-secondary">Clear filters</button></p>
+      <div id="rm-stages"></div>
+      <noscript><p class="rm-empty">Enable JavaScript to see the full interactive roadmap and save your progress. You can still open the <a href="academy-hub.html">Academy learning tracks</a>.</p></noscript>
+      <div id="rm-load-error" class="rm-empty" hidden>Unable to load the roadmap curriculum. Check that the roadmap data and script files are uploaded in the same folder.</div>
+    </section>
+  </div>
+  <section class="rm-end"><h2>Apply what you learn.</h2><p>Finish with the synthetic capstone and your own evidence pack. This roadmap is independent educational content, not a Google, Amazon or The Trade Desk certification. Platform features, schemas and eligibility may change: verify the linked official documentation before real operations. Keep practice data fictional and use only authorized accounts.</p><a class="hub-button" href="adtech-lab.html">Explore AdTech Lab →</a></section>
+</main>
+<footer class="hub-footer"><span>Mithilesh Kumar Mahato · Programmatic Academy</span><div><a href="academy-hub.html">Academy</a><a href="adtech-lab.html">AdTech Lab</a><a href="index.html">Portfolio</a></div></footer>
+</body></html>

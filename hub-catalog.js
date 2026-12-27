@@ -28,6 +28,13 @@ window.HUB_CATALOG = [
     "status": "live"
   },
   {
+    "title": "Programmatic Roadmap",
+    "url": "programmatic-roadmap.html",
+    "desc": "Complete guided learning path: 10 stages, 40 modules, 125 estimated study hours, DV360, TTD, Amazon DSP, planning, measurement, SQL, APIs, assignments, progress and capstone.",
+    "group": "Academy",
+    "status": "live"
+  },
+  {
     "title": "CampaignOS",
     "url": "campaignos.html",
     "desc": "Programmatic Campaign Management Workspace: media plans, delivery pacing, launch QA, optimization, issues and escalation, publisher reporting, Excel pivots",

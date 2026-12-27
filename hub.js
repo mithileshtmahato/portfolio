@@ -8,7 +8,7 @@
   const relative=(location.pathname.startsWith(base.pathname)?location.pathname.slice(base.pathname.length):location.pathname.split('/').pop())||'index.html';
   const custom=document.querySelector('[data-portfolio-nav]');
   const portfolio=new Set(['portfolio.html','about.html','experience.html','skills.html','certifications.html','contact.html','case-studies.html']);
-  const academy=new Set(['academy-hub.html','programmatic-academy.html','programmatic-academy/dv360.html','dv360.html','ttd-academy.html','cm360-academy.html','gam-academy.html','sql-academy.html','api-academy.html','assessment-center.html']);
+  const academy=new Set(['academy-hub.html','programmatic-roadmap.html','programmatic-academy.html','programmatic-academy/dv360.html','dv360.html','ttd-academy.html','cm360-academy.html','gam-academy.html','sql-academy.html','api-academy.html','assessment-center.html']);
   const section=relative==='index.html'?'Home':relative==='projects.html'?'Projects':portfolio.has(relative)?'Portfolio':academy.has(relative)?'Academy':relative==='kpi-lab.html'?'KPI Lab':'AdTech Lab';
   const links=[['Home','index.html'],['Portfolio','index.html#about'],['Projects','projects.html'],['AdTech Lab','adtech-lab.html'],['Academy','academy-hub.html'],['KPI Lab','kpi-lab.html']];
   const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!=null)n.textContent=value;return n};
@@ -83,7 +83,7 @@
   dialog.append(head,field,filters,count,results,foot);document.body.append(dialog);
   const availability=new Map();let lastFocus=null,activeIndex=-1,navigable=[];
   const normalize=v=>String(v??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-  const popular=['Portfolio','Experience','Projects','Project archive','AdTech Lab','Programmatic KPI Lab','Programmatic War Room','AdTech Copilot','Pacing Tracker','DV360 Deep Dive','Academy'];
+  const popular=['Portfolio','Experience','Projects','Project archive','AdTech Lab','Programmatic KPI Lab','Programmatic War Room','AdTech Copilot','Pacing Tracker','Programmatic Roadmap','DV360 Deep Dive','Academy'];
   function score(x,q,terms){const t=normalize(x.title),g=normalize(x.group),d=normalize(x.desc);if(!q)return 0;return (t===q?100:t.startsWith(q)?75:t.includes(q)?40:0)+terms.reduce((n,v)=>n+(t.includes(v)?15:g.includes(v)?7:d.includes(v)?2:0),0)}
   function highlight(node,text,query){if(!query){node.textContent=text;return}const idx=text.toLowerCase().indexOf(query.toLowerCase());if(idx<0){node.textContent=text;return}node.append(document.createTextNode(text.slice(0,idx)),el('mark',null,text.slice(idx,idx+query.length)),document.createTextNode(text.slice(idx+query.length)))}
   function select(index,scroll=false){
