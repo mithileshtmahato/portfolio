@@ -1,0 +1,139 @@
+PROGRAMMATIC PRODUCTION RELEASE — START HERE
+Target repository: https://github.com/mithileshtmahato/programmatic
+Target website: https://mithileshmahato.in/
+Firebase project: adtech-academy-b7387
+Date: 27 December 2026
+
+ABOUT THIS PACKAGE
+- website-root/ is the COMPLETE static website (all 152 website files, 48 HTML pages).
+  Use this folder as the source of truth for local or command-line deployments.
+- browser-upload-batches/ contains copies of ONLY the repository-root files,
+  divided into 2 batches for the GitHub web upload limit of 100 files.
+  Both batches go into the SAME destination root, not into separate directories.
+- firestore.rules belongs in Firebase Console → Firestore → Rules, NOT in
+  the public website. The API will not apply it merely because it is uploaded.
+- optional-copilot-backend/ is source for your optional separate, private backend
+  repository/Render service. Do NOT place this in public website-root.
+- RELEASE-INVENTORY.txt lists every website file.
+- VALIDATION.txt documents completed local checks and unverified live tests.
+
+This consolidation uses the last available complete portfolio snapshot PLUS the latest
+separately produced release files: career achievements, premium theme, all new AdTech
+tools, Advanced DV360, programmatic roadmap, Firebase LMS, and basic + Pro SDF.
+The current remote GitHub repositories could not be retrieved in this session. If you
+made edits directly on GitHub after those releases, compare and preserve them first.
+I have not uploaded, deployed or changed your production repository.
+
+STEP 0 — BACK UP PRODUCTION AND ANY BROWSER DATA
+1. Open programmatic on GitHub. Check Settings → Pages. Note which branch and folder
+   currently publish your custom domain. Download the current repository ZIP
+   (Code → Download ZIP), then retain it for rollback.
+2. Create a backup branch from the current published branch, e.g. pre-lms-release-20261227.
+3. If your existing CreativeCheck config.js contains an actual HTTPS backend address,
+   record it. The included config.js has a blank placeholder because the actual server
+   endpoint was not available. Keep your working value when replacing that file.
+4. Before switching hosts, export any browser-local tool data that you wish to keep.
+   Theme and tool settings are stored per origin; the old GitHub Pages address and
+   mithileshmahato.in do not share localStorage.
+5. If learners have GUEST progress on the old /portfolio/ site, sign in there with the
+   same Firebase Google identity and import their guest progress (with consent), then
+   wait for sync. Only account-synced progress follows them to the custom domain.
+   Guest data cannot automatically move to another origin.
+
+STEP 1 — ADD AUTHORIZED DOMAINS IN FIREBASE
+Open https://console.firebase.google.com/project/adtech-academy-b7387
+Authentication → Sign-in method: Google must be enabled.
+Authentication → Settings → Authorized domains:
+  mithileshmahato.in
+  www.mithileshmahato.in (if used)
+  mithileshtmahato.github.io (keep while old portfolio is used)
+Use hostnames only — no https:// or /portfolio. Leave default firebaseapp.com domains.
+Stay on the Spark plan to avoid paid billing.
+
+STEP 2 — PUBLISH FIRESTORE SECURITY RULES
+In the dedicated Academy project, open Firestore → select (default) → Rules.
+If no database exists, create a Standard edition / Native mode default database
+in Production mode, using your preferred available region.
+Open the supplied firestore.rules and copy its content to the Rules editor.
+Click Publish. A GitHub upload alone cannot activate these rules.
+If the database serves other applications, merge rules instead of overwriting
+unrelated permissions. Never make reads/writes public.
+If the Rules tab is missing, check that you are in Firebase Console and have selected
+the (default) Native database, rather than Google Cloud or Realtime Database.
+
+STEP 3 — UPLOAD AND REVIEW (BROWSER ONLY, NO GIT OR VS CODE NEEDED)
+1. Go to https://github.com/mithileshtmahato/programmatic.
+2. From your currently published branch, create a new branch: production-v2.
+3. Select production-v2, then Add file → Upload files. Open this ZIP's extracted
+   browser-upload-batches/01-root/ and select its CONTENTS (not the folder name).
+   Upload to the repo ROOT and commit to production-v2.
+4. Repeat with browser-upload-batches/02-root/ to the SAME repo root and branch.
+   If your existing config.js was configured, keep its actual CC_API value.
+5. Upload the CONTENTS of website-root/assets/ to the repo assets/ directory.
+   Upload the CONTENTS of website-root/vendor/ to the repo vendor/ directory.
+   Upload website-root/programmatic-academy/dv360.html to the repo
+   programmatic-academy/ directory. The folder names are case-sensitive.
+   If a folder is missing, GitHub Add file → Create new file, type folder/filename,
+   or use a browser upload that preserves folder structure.
+6. Confirm the root contains index.html, CNAME (exact text mithileshmahato.in),
+   and .nojekyll (an empty file). Windows may hide the dotfile: create it manually
+   through GitHub if not visible. Do not overwrite a different existing custom-domain
+   CNAME until confirming you intend to change its domain. Do not alter DNS unnecessarily.
+7. Verify the PR Files changed and compare your backup with RELEASE-INVENTORY.txt.
+   Existing obsolete files are not automatically removed by uploads; do not erase your
+   repository or unrelated assets. Review any old files before removing them.
+8. Create a pull request production-v2 → the publishing branch. Review and merge.
+   If Pages currently publishes /docs instead of root, upload all files to docs/
+   preserving the structure, OR change source to root only after the full release exists.
+   Do not upload under a website-root/ or browser-upload-batches/ subfolder.
+
+STEP 4 — GITHUB PAGES
+Settings → Pages:
+  Source: Deploy from a branch (if your existing deployment uses this method).
+  Branch: your intended publishing branch (commonly main).
+  Folder: / (root), unless you deliberately deployed to /docs.
+  Custom domain: mithileshmahato.in.
+  Enforce HTTPS: enabled when available.
+If a GitHub Actions workflow is already used, preserve and adapt it rather than
+blindly switching publishing methods. CNAME is required for branch deployment; custom
+Actions deployments use the Pages settings. Keep your existing correct DNS records.
+Wait for a successful Pages deployment in Actions / Settings. Use Ctrl+F5 to refresh.
+
+STEP 5 — REAL LIVE VALIDATION
+[ ] https://mithileshmahato.in/ — homepage desktop 100% zoom, nav, search, theme, photo
+[ ] /projects.html — separate projects page, NOVA dashboard
+[ ] /adtech-lab.html — all tools visible and opening
+[ ] /kpi-lab.html — fixed CPM, reach/frequency, formula library
+[ ] /dealscope.html /reportfusion.html /streamiq.html /audienceiq.html — synthetic demo
+[ ] /sdf-studio-pro.html — template/media workbook import, validate/export with authorized data
+[ ] /academy-hub.html and /programmatic-roadmap.html — learning paths and lesson navigation
+[ ] /programmatic-academy/dv360.html — advanced lesson checks and assessment
+[ ] /academy-login.html — actual Google sign-in on the custom hostname
+[ ] /my-learning.html — mark module complete, notes, quiz, sync indicator, assessment history
+[ ] A second browser/device: same Google account retrieves synced progress
+[ ] Different Google account gets independent progress; guest data not automatically imported
+[ ] Firestore Rules Playground: own user access allowed, other user and guest access denied
+[ ] Mobile layout and light/dark theme, no unexpected 404 paths, correct domain and HTTPS
+[ ] Optional live backend features if you configured them
+
+STEP 6 — OPTIONAL SERVER FEATURES
+GitHub Pages is static hosting. It does NOT execute Python or host server secrets.
+Local Copilot continues to work without AI. If you already deployed the optional AI gateway,
+update its Render ALLOWED_ORIGINS to:
+  https://mithileshmahato.in,https://www.mithileshmahato.in,https://mithileshtmahato.github.io
+Then enter its existing HTTPS endpoint and operator token in Copilot's setup on the new domain.
+Use the included optional-copilot-backend files only for a separate private backend if needed.
+The backend requires an eligible free Groq account and free hosting (availability/limits can change).
+No secret key is included. Never publish a Groq API key, operator token, or private OAuth secret.
+For real CreativeCheck inspection and LaunchGuard live URL verification, keep the existing separately
+deployed backend, configure its CC_API endpoint in website config.js, and update its
+ALLOWED_ORIGINS and any FRONTEND_URL for the new domain. The previous backend URL and
+CreativeCheck server source were not available here. Browser-only QA features remain available.
+
+ROLLBACK
+If a problem appears, restore your backup branch/commit or revert the merge PR.
+Do not remove the current custom domain or change DNS just to fix a page bug.
+
+Privacy: only upload the static website files and synthetic demo data. No employer source
+reports, client SDFs, passwords, service accounts, private backend keys or unrelated files.
+The public career claims are from the latest user-supplied portfolio update; verify before publishing.

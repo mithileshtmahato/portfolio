@@ -1,0 +1,11 @@
+PROGRAMMATIC RELEASE VALIDATION
+- 808 local URL references checked; all resolved (static fragments and known dynamic routes checked).
+- 72 JavaScript syntax checks including inline scripts; zero missing files or syntax errors.
+- All three formerly optional Lab cards (DealScope, StreamIQ, ReportFusion) are installed and link directly to their pages.
+- Restored the original SDF Studio files; SDF Pro legacy link resolves.
+- Latest Academy LMS adapters and authorized Firebase Web config carried over unmodified.
+- Engine tests passed for AudienceIQ, CampaignOS, DealScope, ReportFusion, StreamIQ, War Room/Copilot, DV360, remaining Academy tools and OptiMind.
+- Model and mocked auth/cloud bridge tests passed (merge, cross-device restore, separate account scope, retry, guest import, sign-in navigation, sign-out).
+- Static path scan found no remaining hard-coded /portfolio/ paths in non-vendor site source.
+- Credential format scan found no common private-key/API-secret strings; intended Firebase public configuration remains.
+LIMITATIONS: No current remote repo copy could be retrieved. No actual browser visual test was possible because the local browser binary was unavailable. Live Firebase permissions, Google OAuth, real network requests, Pages deployment, DNS and optional external backends were not verified in this environment. Test them after publishing the branch and before sharing widely.

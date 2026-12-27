@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function validKey(key) {
+      return key in [
+        'programmatic-academy-v1',
+        'mithilesh.programmatic.roadmap.v1',
+        'dv360-deep-dive-v2',
+        'mm-academy-v1-ttd',
+        'mm-academy-v1-cm360',
+        'mm-academy-v1-gam',
+        'mm-academy-v1-sql',
+        'mm-academy-v1-api',
+        'mm-academy-assessment-v1',
+        'lms-attempts-v1',
+        'lms-resume-v1'
+      ];
+    }
+    function validData() {
+      let d = request.resource.data;
+      return d.keys().hasAll(['payload', 'applied', 'updatedAt'])
+          && d.keys().hasOnly(['payload', 'applied', 'updatedAt'])
+          && d.payload is string && d.payload.size() <= 350000
+          && d.applied is list && d.applied.size() <= 512
+          && d.updatedAt == request.time;
+    }
+    match /academyLearners/{uid}/progress/{key} {
+      // Querying one's own progress collection is allowed; other UIDs and all unrelated paths are denied.
+      allow read: if owner(uid);
+      allow create, update: if owner(uid) && validKey(key) && validData();
+      allow delete: if owner(uid) && validKey(key);
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
